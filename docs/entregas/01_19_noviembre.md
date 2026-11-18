@@ -25,7 +25,7 @@ Edición/bajas, solicitudes, aprobación de préstamos y devoluciones correspond
 | Búsqueda por título con datos locales | Verificación HTTP T01 y demostración en navegador |
 | Capturas y comprobaciones | `docs/BOCETOS.md` y `docs/evidencias/semana1-verificacion.md` |
 | Ramas `master`, `develop` y feature | Publicadas; la feature parte de `develop` |
-| Primer PR revisado e integrado | Pendiente de registrar su enlace y resultado después de publicarlo |
+| Primer PR revisado e integrado | [PR #1](https://github.com/lexuscruz/BookLoop/pull/1): revisión técnica y estado de integración consultables en GitHub |
 
 ## Instalación reproducible
 
@@ -49,7 +49,7 @@ Responsabilidad: Bryan desarrolla y presenta el proyecto individual; Work propor
 - Código inicial: [`f677003`](https://github.com/lexuscruz/BookLoop/commit/f677003a9fe6eb3198b1a40e3e842edd8650e460).
 - Cierre de evidencias: `feature/entrega-1-evidencias` → `develop`.
 - La funcionalidad del catálogo ya estaba en el commit inicial. Este PR documenta y verifica la primera entrega; no reescribe su historial ni introduce artificialmente funciones que ya estaban publicadas.
-- PR y estado de revisión: pendientes de enlazar tras la creación real.
+- PR real: [PR #1](https://github.com/lexuscruz/BookLoop/pull/1). Consultar su conversación para la revisión técnica asistida y el resultado de merge; no corresponde a aprobación externa.
 
 ## Recorrido de demostración
 

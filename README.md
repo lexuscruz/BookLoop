@@ -59,7 +59,7 @@ El esquema incluye desde ahora las entidades de solicitudes y préstamos para pe
 
 ## Tecnología y organización
 
-HTML5, Tailwind CSS compilado, Google Fonts, JavaScript sin framework, PHP puro y SQLite/PDO. No hay API externa obligatoria: se omite Open Library; este corte calcula la disponibilidad desde SQLite. Los indicadores de préstamos y vencimientos corresponden a etapas posteriores. El catálogo y los préstamos funcionan sin servicios externos; sin conexión a Google Fonts se usan fuentes de sistema. No se requiere ninguna clave de servicio.
+HTML5, Tailwind CSS compilado, Google Fonts, JavaScript sin framework, PHP puro y SQLite/PDO. No hay API externa obligatoria: se omite Open Library; este corte calcula la disponibilidad desde SQLite. Los indicadores de préstamos y vencimientos corresponden a etapas posteriores. Las funciones habilitadas funcionan sin servicios externos; sin conexión a Google Fonts se usan fuentes de sistema. No se requiere ninguna clave de servicio.
 
 | Carpeta | Contenido |
 | --- | --- |
@@ -98,4 +98,4 @@ npm run css
 - [Guion de demostración](docs/DEMO.md)
 - [Revisión 1](docs/entregas/01_19_noviembre.md), [revisión 2](docs/entregas/02_26_noviembre.md), [revisión 3](docs/entregas/03_03_diciembre.md)
 
-Repositorio privado: [lexuscruz/BookLoop](https://github.com/lexuscruz/BookLoop). Rama principal `master`; integración `develop`. El cierre de Semana 1 se trabaja en `feature/entrega-1-evidencias`; su PR registra las comprobaciones y la revisión técnica. No modifica LibraryFlow. Las revisiones docentes del 19/11, 26/11 y 03/12 no se presentan como realizadas; `v1.0.0` corresponde al cierre final, todavía pendiente.
+Repositorio privado: [lexuscruz/BookLoop](https://github.com/lexuscruz/BookLoop). Rama principal `master`; integración `develop`. El cierre de Semana 1 está documentado en el [PR #1](https://github.com/lexuscruz/BookLoop/pull/1), desde `feature/entrega-1-evidencias` hacia `develop`; allí se consultan la revisión técnica y el estado de integración. No modifica LibraryFlow. Las revisiones docentes del 19/11, 26/11 y 03/12 no se presentan como realizadas; `v1.0.0` corresponde al cierre final, todavía pendiente.

@@ -3,7 +3,7 @@
 Repositorio privado: https://github.com/lexuscruz/BookLoop.
 Responsable único: Bryan Alessandro Peralta Gutierrez.
 
-`master` es la rama principal y `develop` la rama de integración. Ambas se publicaron con el código inicial `f677003a9fe6eb3198b1a40e3e842edd8650e460`. El cierre de Semana 1 parte de esa base en `feature/entrega-1-evidencias`. El PR contiene actualización documental y evidencia de verificación; la funcionalidad inicial ya existía en el commit base.
+`master` es la rama principal y `develop` la rama de integración. Ambas se publicaron con el código inicial `f677003a9fe6eb3198b1a40e3e842edd8650e460`. El cierre de Semana 1 parte de esa base en `feature/entrega-1-evidencias`. El [PR #1](https://github.com/lexuscruz/BookLoop/pull/1) contiene actualización documental y evidencia de verificación; la funcionalidad inicial ya existía en el commit base.
 
 ## Actualizar el proyecto local después del PR
 

@@ -51,4 +51,4 @@ Estas verificaciones de interfaz son automatizadas. No se atribuyen a Bryan como
 
 ## Revisión del cambio
 
-Se revisa que el diff de este cierre contenga documentación y evidencias del corte vigente, sin activar préstamos ni publicar secretos. La revisión de Semana 2 y el release final permanecen pendientes. La revisión técnica de este PR se registra en GitHub después de su publicación.
+Se revisa que el diff de este cierre contenga documentación y evidencias del corte vigente, sin activar préstamos ni publicar secretos. La revisión de Semana 2 y el release final permanecen pendientes. La revisión técnica y el estado de integración se consultan en el [PR #1](https://github.com/lexuscruz/BookLoop/pull/1).
