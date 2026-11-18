@@ -1,0 +1,10 @@
+PASS T01 Search by title uses persisted catalog
+PASS T02 Empty search results
+PASS T03 Invalid credentials rejected
+PASS T04 Missing CSRF rejected
+PASS T05 Anonymous mutation rejected
+PASS T06 Duplicate registration rejected
+PASS S1-01 Create book
+PASS S1-02 Loan API not yet included
+
+8 passed; 0 failed. Stage 1.
