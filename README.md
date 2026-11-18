@@ -1,4 +1,4 @@
-> **Corte incluido: 01_Semana_1.** Lee ESTADO_DE_ESTA_VERSION.md antes de revisar funciones y pruebas. El README describe el objetivo completo; solo las funciones habilitadas en este corte se presentan como avance.
+> **Versión publicada: Semana 1 (`STAGE=1`).** Catálogo, búsqueda, detalle, alta y acceso. Consulta [el estado del corte](ESTADO_DE_ESTA_VERSION.md) y [la entrega del 19 de noviembre](docs/entregas/01_19_noviembre.md).
 
 # BookLoop — Préstamos de libros entre estudiantes
 
@@ -41,20 +41,25 @@ El inicializador crea SQLite en `storage/bookloop.sqlite`, fuera de `public/`, c
 
 No abrir `index.html` con doble clic ni mediante Live Server: la API requiere PHP. Netlify y Sites estáticos no ejecutan este backend; la demostración local está permitida por la guía. Para hosting externo se necesita PHP compatible y HTTPS.
 
-## Funciones
+## Funciones de esta versión
 
-- Catálogo público, búsqueda por título/autor, filtros por género/disponibilidad y ficha detallada.
-- Registro, inicio y cierre de sesión con autorización del servidor.
-- CRUD de libros y ejemplares; bajas lógicas para preservar el historial.
-- Solicitud, aprobación con entrega y fecha prevista, rechazo y devolución.
-- Disponibilidad persistente y restricción de un préstamo activo por ejemplar.
-- Panel con pendientes, préstamos activos, historial y cálculo de vencidos.
+- Catálogo público persistente, búsqueda por título/autor y filtros por género/disponibilidad.
+- Ficha del libro con sus ejemplares y disponibilidad.
+- Registro, inicio/cierre de sesión y persistencia de sesión.
+- Alta de una ficha de libro y de ejemplares propios, con validaciones del servidor.
+- Autorización de operaciones y protección CSRF.
 
-El administrador retira libros; el creador o administrador edita metadatos. Cada estudiante administra sus ejemplares. Propietario o administrador aprueba, rechaza y confirma devoluciones. Los solicitantes consultan sus operaciones, pero no pueden aprobarse a sí mismos ni marcar una devolución unilateralmente.
+| Revisión | Alcance previsto | Estado en este repositorio |
+| --- | --- | --- |
+| 19/11/2026 | Catálogo, búsqueda, detalle, alta y acceso | Habilitado en `STAGE=1` |
+| 26/11/2026 | Edición/bajas, solicitudes, aprobación/rechazo y préstamo activo | Pendiente de incorporar por PR |
+| 03/12/2026 | Devolución, historial y exclusividad de préstamos | Pendiente de incorporar y verificar |
+
+El esquema incluye desde ahora las entidades de solicitudes y préstamos para permitir la evolución de la base. Su presencia no significa que esos flujos estén habilitados. La etapa 1 responde 404 a operaciones de préstamos y edición/bajas.
 
 ## Tecnología y organización
 
-HTML5, Tailwind CSS compilado, Google Fonts, JavaScript sin framework, PHP puro y SQLite/PDO. No hay API externa obligatoria: se omite Open Library y se implementan estadísticas de disponibilidad y vencimientos como enriquecimiento funcional. El catálogo y los préstamos funcionan sin servicios externos; sin conexión a Google Fonts se usan fuentes de sistema. No se requiere ninguna clave de servicio.
+HTML5, Tailwind CSS compilado, Google Fonts, JavaScript sin framework, PHP puro y SQLite/PDO. No hay API externa obligatoria: se omite Open Library; este corte calcula la disponibilidad desde SQLite. Los indicadores de préstamos y vencimientos corresponden a etapas posteriores. El catálogo y los préstamos funcionan sin servicios externos; sin conexión a Google Fonts se usan fuentes de sistema. No se requiere ninguna clave de servicio.
 
 | Carpeta | Contenido |
 | --- | --- |
@@ -73,7 +78,7 @@ HTML5, Tailwind CSS compilado, Google Fonts, JavaScript sin framework, PHP puro 
 python tests/integration.py --php php
 ```
 
-Requiere Python 3.10+ solo para las pruebas; no para usar el sistema. La suite inicia su propio servidor y elimina su base temporal al finalizar. Resultado registrado: `docs/evidencias/pruebas-http.txt`. Las pruebas automatizadas no sustituyen la demostración manual del equipo ni las revisiones de PR.
+Requiere Python 3.10+ solo para las pruebas; no para usar el sistema. La suite inicia su propio servidor y elimina su base temporal al finalizar. Resultado de este corte: **8 pruebas aprobadas, 0 fallos**, reejecutadas el 18/11/2026. Salida: [pruebas-http.txt](docs/evidencias/pruebas-http.txt); contexto y alcance: [verificación de Semana 1](docs/evidencias/semana1-verificacion.md). La revisión de interfaz añadió 8 comprobaciones automatizadas aprobadas, 0 fallos, y capturas nuevas de escritorio y móvil. Estas pruebas no sustituyen la demostración de Bryan ante el docente ni la revisión del PR.
 
 Para modificar los estilos:
 
@@ -93,4 +98,4 @@ npm run css
 - [Guion de demostración](docs/DEMO.md)
 - [Revisión 1](docs/entregas/01_19_noviembre.md), [revisión 2](docs/entregas/02_26_noviembre.md), [revisión 3](docs/entregas/03_03_diciembre.md)
 
-Estado de entrega: implementación funcional preparada y probada el 17/11/2026. **Repositorio nuevo, PR revisados, merges y release público pendientes.** No se modificó LibraryFlow. Las futuras revisiones no se presentan como realizadas y `v1.0.0` se debe crear solo tras la aceptación final.
+Repositorio privado: [lexuscruz/BookLoop](https://github.com/lexuscruz/BookLoop). Rama principal `master`; integración `develop`. El cierre de Semana 1 se trabaja en `feature/entrega-1-evidencias`; su PR registra las comprobaciones y la revisión técnica. No modifica LibraryFlow. Las revisiones docentes del 19/11, 26/11 y 03/12 no se presentan como realizadas; `v1.0.0` corresponde al cierre final, todavía pendiente.

@@ -1,73 +1,47 @@
-> Este documento incluye el plan de verificación del producto completo. Para el resultado ejecutado **sobre este corte**, consulta `evidencias/pruebas-http.txt`. Las funciones de etapas posteriores no se incluyen en esta versión.
+# Pruebas del corte publicado — Semana 1
 
-# Pruebas y evidencias
+Versión: `STAGE=1`; código funcional base `f677003`. Última ejecución HTTP: 18/11/2026, con PHP 8.4.24, Python 3.12 y SQLite/PDO en Work. **8 casos aprobados, 0 fallos.** La salida coincide con `evidencias/pruebas-http.txt`.
 
-Ejecutadas el 17/11/2026 con PHP 8.4.27, Python 3.12 y SQLite PDO. 34 comprobaciones HTTP pasaron; 0 fallaron. Ver salida sin modificar en evidencias/pruebas-http.txt. Cada ejecución utiliza base temporal independiente y cuentas sintéticas con claves aleatorias. No se presentan pruebas automatizadas como capturas de una revisión docente.
+```powershell
+python tests/integration.py --php php
+```
 
-| ID | Caso | Resultado obtenido | Estado |
-| --- | --- | --- | --- |
-| T01 | Search by title uses persisted catalog | Aserción HTTP/SQLite cumplida | PASS |
-| T02 | Empty search results | Aserción HTTP/SQLite cumplida | PASS |
-| T03 | Invalid credentials rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T04 | Missing CSRF rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T05 | Anonymous mutation rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T06 | Duplicate registration rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T07 | Cannot request own copy | Aserción HTTP/SQLite cumplida | PASS |
-| T08 | Request persists across reads | Aserción HTTP/SQLite cumplida | PASS |
-| T09 | Duplicate pending request rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T10 | Borrower cannot approve | Aserción HTTP/SQLite cumplida | PASS |
-| T11 | Invalid delivery date rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T12 | Approval creates active loan | Aserción HTTP/SQLite cumplida | PASS |
-| T13 | Loaned copy unavailable | Aserción HTTP/SQLite cumplida | PASS |
-| T14 | Cannot request loaned copy | Aserción HTTP/SQLite cumplida | PASS |
-| T15 | Cannot archive active copy | Aserción HTTP/SQLite cumplida | PASS |
-| T16 | Cannot archive book with active loan | Aserción HTTP/SQLite cumplida | PASS |
-| T17 | Borrower cannot confirm return | Aserción HTTP/SQLite cumplida | PASS |
-| T18 | Return restores availability | Aserción HTTP/SQLite cumplida | PASS |
-| T19 | Returned date persists in history | Aserción HTTP/SQLite cumplida | PASS |
-| T20 | Copy available after return | Aserción HTTP/SQLite cumplida | PASS |
-| T21 | Double return rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T22 | Unauthorized metadata change rejected | Aserción HTTP/SQLite cumplida | PASS |
-| T23 | Book edit persists | Aserción HTTP/SQLite cumplida | PASS |
-| T24 | Copy edit persists | Aserción HTTP/SQLite cumplida | PASS |
-| T25 | Copy archive works | Aserción HTTP/SQLite cumplida | PASS |
-| T26 | Book archive removes it from catalog | Aserción HTTP/SQLite cumplida | PASS |
-| T27 | Archived book inaccessible | Aserción HTTP/SQLite cumplida | PASS |
-| T28 | Rejection without loan | Aserción HTTP/SQLite cumplida | PASS |
-| T29 | Registration cannot elevate role | Aserción HTTP/SQLite cumplida | PASS |
-| T30 | Competing approvals produce one active loan | Aserción HTTP/SQLite cumplida | PASS |
-| T31 | Database active-loan uniqueness | Aserción HTTP/SQLite cumplida | PASS |
-| T32 | Passwords stored as hashes | Aserción HTTP/SQLite cumplida | PASS |
-| T33 | Logout invalidates session | Aserción HTTP/SQLite cumplida | PASS |
-| T34 | Session gone after logout | Aserción HTTP/SQLite cumplida | PASS |
+La suite inicia un servidor y una base SQLite temporales; los elimina al finalizar. Las claves sintéticas generadas durante la inicialización permanecen en memoria y no se incluyen en evidencias.
 
-## Comprobación visual realizada
+| ID | Comprobación ejecutada | Resultado |
+| --- | --- | --- |
+| T01 | Buscar por título sobre el catálogo persistido | PASS |
+| T02 | Búsqueda sin coincidencias | PASS |
+| T03 | Rechazo de credenciales incorrectas | PASS |
+| T04 | Rechazo de POST sin CSRF | PASS |
+| T05 | Rechazo de escritura anónima | PASS |
+| T06 | Rechazo de registro con correo duplicado | PASS |
+| S1-01 | Alta de una ficha de libro | PASS |
+| S1-02 | API de préstamos aún no habilitada devuelve 404 | PASS |
 
-Catálogo, búsqueda “principito” y ficha con dos ejemplares disponibles observados en navegador de escritorio. Evidencias: catalogo.jpg y detalle.jpg. Se corrigió la prioridad del CSS personalizado para que anchos, etiquetas y checkbox respetaran las utilidades Tailwind.
+S1-02 verifica el límite de esta etapa; no demuestra un préstamo funcional. No se atribuyen a Semana 1 las 34 comprobaciones de una versión completa preparada anteriormente. Los flujos de edición/bajas, solicitud, aprobación, préstamo y devolución deben verificarse cuando se incorporen.
 
-## Matriz manual para ejecutar y registrar en cada revisión
+## Evidencia funcional y visual
 
-Los resultados siguientes están pendientes de la demostración del equipo; no confundir con la suite automatizada anterior.
+Se ejecutaron además **8 comprobaciones de interfaz, 0 fallos**, en Chromium, con catálogo, búsqueda, detalle, alta, acceso, errores y salida. Se verificaron catálogo, detalle y formulario a 390 px de ancho y las vistas de escritorio a 1440 px. Consultar [el registro de verificación](evidencias/semana1-verificacion.md) y [la salida de interfaz](evidencias/semana1-pruebas-interfaz.txt). Las capturas existentes `catalogo.jpg` y `detalle.jpg` corresponden a la preparación del 17/11. Cualquier nueva captura debe identificarse con su fecha y pantalla, sin credenciales ni datos personales reales.
 
-| Caso | Acción | Esperado | Evidencia/resultado manual |
-| --- | --- | --- | --- |
-| M01 | Buscar principito | Solo coincidencias | Pendiente en equipo |
-| M02 | Buscar zzzzzzzz | Estado vacío | Pendiente en equipo |
-| M03 | Crear libro/ejemplar y reiniciar navegador | Datos conservados | Pendiente en equipo |
-| M04 | Solicitar y aprobar con otra cuenta | Préstamo activo y no disponible | Pendiente en equipo |
-| M05 | Solicitar mismo ejemplar prestado | Rechazo del servidor | Pendiente en equipo |
-| M06 | Intentar aprobación como solicitante | Acceso denegado | Pendiente en equipo |
-| M07 | Registrar devolución | Historial y disponible | Pendiente en equipo |
-| M08 | Repetir devolución / fecha anterior a entrega | Rechazo sin alterar datos | Pendiente en equipo |
-| M09 | Pantalla 390 px y escritorio | Formularios legibles, sin desbordamiento | Móvil pendiente |
-| M10 | Dos usuarios solicitan y aprueban casi a la vez | Solo un activo | Prueba de concurrencia multiproceso pendiente |
+Las comprobaciones con navegador automatizado se identifican como tales; no se presentan como pruebas manuales realizadas por Bryan ni como aprobación docente. Los ocho casos manuales previos reportados por Bryan no tienen todavía una matriz individual de pasos y resultados publicada.
 
-La prueba T30 envía solicitudes concurrentes desde dos sesiones, pero el servidor integrado de prueba usa un solo trabajador. Prueba transaccional y restricción única implementadas; no se afirma una prueba de carga ni validación multiproceso.
+## Matriz para la demostración de Semana 1
 
-## Incidencias y límites
+| Caso | Acción | Resultado esperado |
+| --- | --- | --- |
+| M01 | Abrir el catálogo | Libros y disponibilidad desde SQLite |
+| M02 | Buscar `principito` y abrir su ficha | Una coincidencia y detalle con ejemplares |
+| M03 | Buscar `zzzzzzzz` | Mensaje explícito sin resultados |
+| M04 | Abrir alta sin sesión | Solicitud de inicio de sesión |
+| M05 | Registrar una cuenta sintética y recargar | Sesión conservada |
+| M06 | Intentar alta vacía y después alta válida | Campos obligatorios; ficha guardada y visible tras recargar |
+| M07 | Repetir título y autor | Error comprensible y sin duplicado |
+| M08 | Salir e intentar alta otra vez | Operación protegida |
 
-- Entorno de validación: PHP no estaba preinstalado; se preparó runtime temporal con PDO SQLite. No es una dependencia distribuida.
-- Directorio de sesiones del runtime temporal inexistente: corregido en configuración de ese runtime. En instalación normal usar una ruta de sesiones escribible.
-- CSS personalizado sobreescribía utilidades de ancho: se colocó en capa base y se revisó catálogo.
-- Google Fonts requiere red para cargar la tipografía; los estilos compilados y las operaciones no requieren Internet.
-- Falta registrar la prueba móvil y manual del equipo, revisiones de PR, hosting si se desea y release final.
+## Pendientes de revisiones posteriores
+
+Para Semana 2, documentar al menos cinco pruebas manuales (dos negativas) sobre el CRUD y el flujo de préstamo incorporados. Para la revisión final, completar ocho casos funcionales (tres negativos), exclusividad de préstamos, devolución e historial, además de la demostración docente y el release.
+
+La revisión responsive con navegador no sustituye una comprobación en un teléfono físico. El servidor PHP integrado se usa solo para la demostración académica.

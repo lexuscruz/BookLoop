@@ -1,0 +1,17 @@
+BookLoop Stage 1 — interface verification
+Date: 2026-11-18T16:46:59-06:00
+Browser: Chromium 150.0.7871.181
+Viewports: 1440x1000 desktop and 390x844 mobile
+External Google Fonts blocked to verify the system-font fallback.
+PASS UI01 Catalog loads six seed books; desktop/mobile have no horizontal overflow
+PASS UI02 Title search returns one book and its detail works on mobile
+PASS UI03 Unknown title shows the explicit empty-search message
+PASS UI04 Anonymous visitor cannot access the book creation form
+PASS UI05 Registration starts a session that survives page reload
+PASS UI06 Required fields block empty submission; valid book persists after reload; mobile/desktop form fits
+PASS UI07 Duplicate title/author is rejected with a comprehensible error
+PASS UI08 Logout removes access to creation; no uncaught JavaScript errors
+
+8 passed; 0 failed. Stage 1 interface checks.
+These are automated browser checks; not a claim of a human or teacher review.
+The test database was temporary and was not committed.

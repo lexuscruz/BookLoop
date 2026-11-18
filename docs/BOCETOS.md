@@ -1,26 +1,23 @@
-# Pantallas y navegación
+# Pantallas y navegación — Semana 1
 
-Capturas reales de catálogo y ficha: `evidencias/catalogo.jpg`, `evidencias/detalle.jpg`.
+Verificación de interfaz: 18/11/2026, Chromium Headless; viewport de escritorio 1440 × 1000 y móvil 390 × 844. Catálogo, ficha y formulario revisados sin desbordamiento horizontal. Se usan fuentes de sistema para comprobar que la app siga legible sin Google Fonts. No se afirma prueba en teléfono físico.
 
-| Pantalla | Composición | Acción principal | Error/vacío |
+| Pantalla habilitada | Acción principal | Estado de error / protección | Evidencia |
 | --- | --- | --- | --- |
-| Catálogo | Encabezado; introducción; disponibilidad; búsqueda/filtros; rejilla de portadas tipográficas | Buscar y abrir libro | Sin coincidencias |
-| Ficha | Portada izquierda; título/autor/descripción derecha; ejemplares debajo | Solicitar o compartir ejemplar | Libro retirado / sin ejemplares |
-| Alta/edición | Formulario de una columna: título, autor, género, descripción; guardar/cancelar | Guardar ficha | Campos requeridos, duplicado, permisos |
-| Acceso | Correo y contraseña; enlace a registro | Iniciar sesión | Credenciales incorrectas |
-| Registro | Nombre, correo, contraseña y requisitos | Crear estudiante | Correo inválido/duplicado o contraseña débil |
-| Panel | Tres indicadores; solicitudes; activos; historial | Aprobar/rechazar/devolver | Sin movimientos / permisos |
-| Entrega/devolución | Diálogo con fechas y confirmar/cerrar | Registrar intercambio | Fecha inválida o fuera de rango |
+| Catálogo | Buscar por título/autor, filtrar y abrir ficha | Mensaje sin coincidencias | [Escritorio](evidencias/semana1-catalogo-escritorio.png), [móvil](evidencias/semana1-catalogo-movil.png) |
+| Detalle | Consultar libro, ejemplares y disponibilidad | Libro inexistente; sin ejemplares; alta requiere sesión | [Móvil](evidencias/semana1-detalle-movil.png); [captura previa](evidencias/detalle.jpg) |
+| Alta de ficha | Capturar título, autor, género y descripción | Campos obligatorios y título/autor duplicados | [Escritorio](evidencias/semana1-alta-escritorio.png), [móvil](evidencias/semana1-alta-movil.png) |
+| Acceso / registro | Iniciar sesión o crear estudiante | Credenciales incorrectas; correo inválido/duplicado; contraseña débil | Casos HTTP T03/T06 y de interfaz UI05 |
+| Alta de ejemplar | Agregar una copia propia a una ficha | Requiere sesión; condición validada | Implementada en ficha; no se presenta como edición/baja |
 
-```mermaid
-flowchart TD
-    C["Catálogo"] --> F["Ficha del libro"]
-    C --> A["Acceso / registro"]
-    A --> N["Alta de libro"]
-    N --> F
-    F --> P["Solicitudes y préstamos"]
-    P --> D["Devolución e historial"]
-    D --> F
-```
+Las capturas originales del 17/11, `catalogo.jpg` y `detalle.jpg`, se conservan. Las nuevas capturas muestran la app real con datos sintéticos, sin contraseñas ni claves.
 
-Diseño responsivo: rejilla 1/2/3/4 columnas según ancho; encabezado flexible; formularios con etiquetas; diálogos limitados al ancho de pantalla; mensajes aria-live. La comprobación manual móvil sigue pendiente.
+## Recorrido actual
+
+Catálogo → búsqueda → ficha. Acceso/registro → alta de libro → ficha → alta de ejemplar. Salir vuelve al acceso público.
+
+## Pantallas de etapas posteriores
+
+Edición/bajas, panel de solicitudes/préstamos y diálogos de aprobación/devolución corresponden a las revisiones del 26/11 y 03/12. Sus objetivos están en las historias y el modelo; todavía no se presentan como vistas habilitadas en Semana 1.
+
+Para pasos y resultados reales, consultar [la verificación](evidencias/semana1-verificacion.md).

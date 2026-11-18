@@ -1,46 +1,58 @@
 # Entrega 1 — BookLoop
 
-Proyecto: 02 — BookLoop.
-Responsable confirmado: Bryan Alessandro Peralta Gutierrez.
-Equipo adicional: pendiente de confirmar.
-Fecha de revisión: 19 de noviembre de 2026.
-Fecha de preparación del paquete: 17/11/2026.
-Repositorio GitHub: PENDIENTE.
-Rama de integración: develop.
-URL de demo: ejecución local http://127.0.0.1:8000; sin hosting público.
+- Proyecto: 02 — préstamo e intercambio de libros entre estudiantes.
+- Responsable único: Bryan Alessandro Peralta Gutierrez.
+- Revisión docente prevista: 19 de noviembre de 2026 (25 puntos).
+- Preparación inicial: 17/11/2026. Actualización y verificación: 18/11/2026.
+- Repositorio privado: [https://github.com/lexuscruz/BookLoop](https://github.com/lexuscruz/BookLoop). El docente debe disponer de acceso para evaluar el código.
+- Integración: `develop`. Rama de cierre: `feature/entrega-1-evidencias`.
+- Ejecución de la demo: local, `http://127.0.0.1:8000`; no se requiere hosting público.
 
-## 1. Objetivo
+## Objetivo y alcance publicado
 
-Catálogo, búsqueda local, ficha de alta y autenticación.
+Presentar catálogo navegable, búsqueda por título, detalle, ficha de alta, registro y acceso. La aplicación usa PHP puro, JavaScript y SQLite/PDO, con Tailwind compilado y Google Fonts con fuente de sistema alternativa.
 
-## 2. Funcionalidades y responsables
+Edición/bajas, solicitudes, aprobación de préstamos y devoluciones corresponden a las próximas revisiones. Las tablas de esos procesos ya forman parte del modelo preliminar; sus flujos no se presentan como habilitados.
 
-Consultar PLAN_SEMANAL.md e HISTORIAS_USUARIO.md. Implementación preparada; responsable de defensa Bryan. Incorporar enlaces reales de rama/PR/commit después de publicar. Estado GitHub: pendiente.
+## Lista de entrega
 
-## 3. Ejecución
+| Requisito | Ubicación / estado |
+| --- | --- |
+| Problema, objetivo, alcance y ejecución | `README.md`, actualizado para Semana 1 |
+| Historias con aceptación y backlog | `docs/HISTORIAS_USUARIO.md` (12 historias) y `docs/PLAN_SEMANAL.md` |
+| Modelo preliminar | `docs/MODELO_DATOS.md` y `database/schema.sql` |
+| Catálogo, detalle y alta | `public/assets/app.js`, `public/api.php`, `app/actions.php` |
+| Búsqueda por título con datos locales | Verificación HTTP T01 y demostración en navegador |
+| Capturas y comprobaciones | `docs/BOCETOS.md` y `docs/evidencias/semana1-verificacion.md` |
+| Ramas `master`, `develop` y feature | Publicadas; la feature parte de `develop` |
+| Primer PR revisado e integrado | Pendiente de registrar su enlace y resultado después de publicarlo |
 
-PHP 8.2+ con pdo_sqlite; clonar el repo nuevo cuando exista; ejecutar `php scripts/init.php`, guardar claves locales y `php -S 127.0.0.1:8000 -t public`. No se requieren secretos de servicios externos. Ver README para Windows.
+## Instalación reproducible
 
-## 4. Modelo
+Clonar el repositorio con una cuenta autorizada y abrir su carpeta. Con PHP 8.2+ y `pdo_sqlite` activos:
 
-Ver MODELO_DATOS.md y database/schema.sql. Entidades: usuarios, libros, ejemplares, solicitudes y préstamos; tabla auxiliar de intentos de acceso. Los cortes comparten esquema para actualizar sin perder datos.
+```powershell
+php scripts/init.php
+php -S 127.0.0.1:8000 -t public
+```
 
-## 5. Pruebas
+Abrir `http://127.0.0.1:8000`. El inicializador genera SQLite fuera de `public/`, seis fichas y siete ejemplares semilla y cuentas sintéticas. Las claves aparecen únicamente en la terminal de la primera inicialización; no publicarlas ni capturarlas.
 
-Ver PRUEBAS.md. Suite de 34 casos ejecutada sobre la versión completa el 17/11/2026. Las pruebas de funciones no incluidas aún en el corte semanal no aplican a ese corte. Completar resultados manuales y adjuntar evidencia capturada durante esta revisión, con al menos búsqueda real y navegación.
+## Verificación y participación
 
-## 6. GitHub
+El 18/11 se reejecutó `python tests/integration.py --php php`: **8 aprobadas, 0 fallos** en el código de este corte. Además pasaron **8 comprobaciones automatizadas de interfaz, 0 fallos**, con capturas de catálogo, detalle y alta, en escritorio y viewport móvil. El registro detalla entorno, casos, capturas y límites. Las operaciones de prueba usan bases aisladas; no se suben bases locales.
 
-Commit: PENDIENTE. PR: PENDIENTE. Revisión externa: PENDIENTE. Merge: PENDIENTE.  No inventar enlaces ni marcar estas tareas como completas antes de realizarlas.
+Responsabilidad: Bryan desarrolla y presenta el proyecto individual; Work proporciona apoyo técnico de edición y verificación. No se atribuyen contribuciones de terceros de LibraryFlow a BookLoop ni se inventa una aprobación externa. La revisión docente todavía está pendiente.
 
-## 7. Problemas y pendientes
+## Trazabilidad Git
 
-Publicar en repositorio nuevo, confirmar equipo, probar en computadora de entrega y completar revisión manual. Ver límites en PRUEBAS.md. Open Library no se integra por ser opcional; el cálculo propio de disponibilidad y préstamos vencidos cubre enriquecimiento funcional.
+- Código inicial: [`f677003`](https://github.com/lexuscruz/BookLoop/commit/f677003a9fe6eb3198b1a40e3e842edd8650e460).
+- Cierre de evidencias: `feature/entrega-1-evidencias` → `develop`.
+- La funcionalidad del catálogo ya estaba en el commit inicial. Este PR documenta y verifica la primera entrega; no reescribe su historial ni introduce artificialmente funciones que ya estaban publicadas.
+- PR y estado de revisión: pendientes de enlazar tras la creación real.
 
-## 8. Participación
+## Recorrido de demostración
 
-Registrar por integrante: tarea realizada, commit, PR y evidencia. No atribuir automáticamente el trabajo de compañeros de LibraryFlow a este proyecto.
+Abrir catálogo → buscar `principito` → consultar detalle → mostrar alta protegida → acceder con una cuenta sintética → guardar una ficha válida → recargar y comprobar persistencia → mostrar un error validado. Explicar la consulta preparada PDO de búsqueda y localizar su código en GitHub.
 
-## 9. Demostración
-
-Mostrar en vivo las funciones del objetivo, recargar para comprobar persistencia y explicar una función del código.
+El resultado técnico no equivale a acreditación docente. La revisión del 19/11 se realiza en la fecha del calendario.
