@@ -1,5 +1,7 @@
 # Modelo de datos y decisiones
 
+Alcance: modelo preliminar del MVP completo. En Semana 1 están habilitados catálogo, acceso y altas. Las relaciones y reglas de solicitudes/préstamos/devoluciones se incluyen como diseño para las próximas etapas; no se afirma que esos flujos estén implementados en `STAGE=1`.
+
 | Entidad | Campos y restricciones |
 | --- | --- |
 | users | id PK INTEGER, name TEXT, email TEXT UNIQUE NOCASE, password TEXT hash, role CHECK student/admin |

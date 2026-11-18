@@ -1,69 +1,36 @@
-# GitHub: publicación y revisiones reales
+# GitHub: estado y flujo de trabajo
 
-Este paquete no ha sido publicado. LibraryFlow permanece intacto. Hace falta la URL de un repositorio nuevo llamado, por ejemplo, BookLoop; no usar el remoto compartido de LibraryFlow. GitHub es el entregable oficial: este ZIP es un paquete de preparación, no sustituye el repositorio.
+Repositorio privado: https://github.com/lexuscruz/BookLoop.
+Responsable único: Bryan Alessandro Peralta Gutierrez.
 
-## Primera revisión
+`master` es la rama principal y `develop` la rama de integración. Ambas se publicaron con el código inicial `f677003a9fe6eb3198b1a40e3e842edd8650e460`. El cierre de Semana 1 parte de esa base en `feature/entrega-1-evidencias`. El [PR #1](https://github.com/lexuscruz/BookLoop/pull/1) contiene actualización documental y evidencia de verificación; la funcionalidad inicial ya existía en el commit base.
 
-Crear un repositorio vacío y copiar únicamente el contenido de semana_1 al directorio local BookLoop. Desde PowerShell en ese directorio:
+## Actualizar el proyecto local después del PR
 
-```powershell
-git init -b master
-git add .gitignore README.md docs database .github
-git commit -m "docs: define BookLoop scope, stories and data model"
-git branch develop
-git switch develop
-git switch -c feature/catalog-foundation
-git add .
-git commit -m "feat: implement searchable catalog and authentication"
-git remote add origin URL_DEL_REPOSITORIO_NUEVO
-git push -u origin master
-git push -u origin develop
-git push -u origin feature/catalog-foundation
-```
-
-Reemplazar URL_DEL_REPOSITORIO_NUEVO por la URL real; no ejecutar ese marcador literalmente. Abrir PR feature/catalog-foundation → develop. Añadir capturas y resultado de pruebas, solicitar revisión a un integrante real e integrar después de su revisión. No inventar aprobación ni revisar el propio PR como si fuera otra persona. Proteger ramas si el plan lo permite.
-
-## Segunda revisión
-
-Actualizar develop después del merge:
+Ejecutar desde PowerShell con el trabajo local guardado y sin cambios sin confirmar:
 
 ```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c feature/catalog-crud
-```
-
-Incorporar el contenido de `02A_CRUD_para_PR` conservando `.git` y `storage`. Este corte habilita edición y bajas de libros/ejemplares que no están disponibles en Semana 1. Revisar el diff, ejecutar pruebas, registrar capturas, commit, push y PR a develop. Después de revisión y merge, crear `feature/loan-requests` desde develop actualizado e incorporar `02B_Semana_2`. Este segundo corte añade solicitudes y aprobación/rechazo con préstamo activo. Probar y abrir el segundo PR. Ambos deben tener revisión y cambios reales.
-
-## Tercera revisión
-
-Crear feature/returns-history desde develop actualizado; incorporar semana_3, probar devoluciones y negativos, registrar resultados y PR. Después de su revisión y merge:
-
-```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c release/1.0.0
-git push -u origin release/1.0.0
-```
-
-Abrir PR release/1.0.0 → master. Solo tras aceptación y merge:
-
-```powershell
+Set-Location "C:\Users\mazva\OneDrive\Documentos\BookLoop"
 git fetch origin
-git switch master
-git pull --ff-only origin master
-git tag -a v1.0.0 -m "BookLoop 1.0.0"
-git push origin v1.0.0
+git switch develop
+git pull --ff-only origin develop
 ```
 
-Reintegrar ajustes de release a develop mediante PR. Si no hay diferencias, dejar evidencia de la comparación y seguir la indicación docente para registrar sincronización. Nunca fingir un merge sin cambios ni commits fechados retroactivamente.
+El proyecto ya está inicializado y conectado; no repetir `git init`, crear otro remoto ni reemplazar `.git`.
 
-## Texto sugerido de PR (en inglés)
+## Revisar e integrar un PR
 
-Title: feat(catalog): implement BookLoop catalog and authentication
+1. Comprobar que la base sea `develop` y la rama origen la feature correspondiente.
+2. Revisar archivos cambiados, evidencia, resultados y alcance; resolver observaciones reales.
+3. Registrar la revisión técnica y fusionar con un commit de merge para conservar el contexto.
+4. Actualizar el checkout local desde `develop` antes de crear otra feature.
 
-Implements a searchable local catalog, book details, book creation and session-based authentication. Adapts LibraryFlow user-story concepts to physical student loans using plain PHP and SQLite as required by the course.
+La guía mantiene el PR aun trabajando solo. La revisión por un integrante distinto aplica cuando el equipo tiene varias personas. La autorrevisión asistida no se presenta como aprobación externa.
 
-Verification: attach the actual test command/output and screenshots for this branch. Database data persists after reload. No personal data or generated credentials are committed.
+## Próximas revisiones
 
-Pending: record reviewer feedback, integrate subsequent loan and return milestones, and publish the final release after acceptance.
+Para el 26/11, crear `feature/catalog-crud` desde `develop` actualizada e incorporar edición/bajas. Probar y abrir su PR. Tras integrarlo, crear `feature/loan-requests` desde la nueva `develop` para solicitudes, aprobación/rechazo y préstamo activo. Son dos PR adicionales con cambios funcionales distintos.
+
+Para el 03/12, incorporar devoluciones e historial en `feature/returns-history`, verificar negativos y permisos y cerrar su PR. Después crear `release/1.0.0` desde `develop`, estabilizar, abrir PR hacia `master`, etiquetar allí `v1.0.0` tras la aceptación y reintegrar los ajustes a `develop` mediante PR. No publicar la etiqueta final ahora ni hacer commits directos a `master`.
+
+Revisar siempre la selección de archivos: se versionan código, esquema/semilla y evidencias sin secretos. Las bases SQLite, sesiones, credenciales y datos privados permanecen locales.

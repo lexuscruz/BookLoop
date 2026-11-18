@@ -1,6 +1,6 @@
 # User stories — BookLoop
 
-Historias en inglés, adaptadas al dominio BookLoop. Prioridad: Must. Criterios verificables por servidor y UI. Estado técnico: implementadas en versión completa; aceptación docente y GitHub pendientes.
+Historias en inglés, adaptadas al dominio BookLoop. Prioridad: Must. Describen el MVP y sus criterios; no son una declaración de que todas estén terminadas en el corte publicado. En `STAGE=1` están habilitadas HU-01, HU-02, HU-03 y HU-12; HU-04 tiene solo alta de ejemplares. HU-05 a HU-11 y edición/baja de HU-04 corresponden a las siguientes revisiones. Consultar `PLAN_SEMANAL.md` para el estado y `evidencias/semana1-verificacion.md` para las pruebas de esta etapa.
 
 ## HU-01 — Secure registration and login
 
@@ -10,7 +10,7 @@ As a student, I want to register and log in securely, so that I can manage my lo
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Invalid/duplicate email or weak password is rejected; a supplied admin role is ignored.
 - **Target review:** 1.
 - **Traceability:** REA-010; Bryan auth boundary.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-02 — Search the local catalog
 
@@ -20,7 +20,7 @@ As a visitor, I want to search books by title or author and filter by genre or a
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Unknown text shows an empty state without unrelated results.
 - **Target review:** 1.
 - **Traceability:** REA-001.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-03 — Create a book record
 
@@ -30,7 +30,7 @@ As a student, I want to create a book record, so that I can share reading materi
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Empty required fields or a duplicate title/author pair are rejected.
 - **Target review:** 1.
 - **Traceability:** PUB-001.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-04 — Manage physical copies
 
@@ -40,7 +40,7 @@ As a student, I want to add and maintain my own physical copies, so that I can o
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Editing another owner’s copy or archiving a loaned copy is denied.
 - **Target review:** 2.
 - **Traceability:** PUB-001 adapted.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-05 — Edit book metadata
 
@@ -50,7 +50,7 @@ As a book creator, I want to edit the book information, so that I can keep the c
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Other students cannot change the record; required fields stay mandatory.
 - **Target review:** 2.
 - **Traceability:** PUB-004.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-06 — Administer the catalog
 
@@ -60,7 +60,7 @@ As a catalog administrator, I want to remove obsolete books, so that I can keep 
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: A student cannot archive a book; active loans prevent archive.
 - **Target review:** 2.
 - **Traceability:** MOD-008 adapted.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-07 — Request a loan
 
@@ -70,7 +70,7 @@ As a student, I want to request another student’s available copy, so that I ca
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Own, archived or loaned copies and duplicate pending requests are rejected.
 - **Target review:** 2.
 - **Traceability:** New BookLoop domain.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-08 — Approve or reject a request
 
@@ -80,7 +80,7 @@ As a copy owner, I want to approve or reject requests, so that I can control who
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Non-owner/non-admin approval is denied; invalid dates and already processed requests fail.
 - **Target review:** 2.
 - **Traceability:** New BookLoop domain.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-09 — Confirm return
 
@@ -90,7 +90,7 @@ As a copy owner, I want to record the actual return date, so that I can make my 
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Borrower-only return, future return, return before delivery and repeat return are rejected.
 - **Target review:** 3.
 - **Traceability:** New BookLoop domain.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-10 — Review loan history
 
@@ -100,7 +100,7 @@ As a student, I want to view my requests and loan history, so that I can follow 
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Another student’s operations are not listed.
 - **Target review:** 3.
 - **Traceability:** New BookLoop domain.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-11 — Prevent simultaneous loans
 
@@ -110,7 +110,7 @@ As a copy owner, I want to ensure a copy has at most one active loan, so that I 
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: A second approval cannot create another active loan, even if submitted after a stale availability view.
 - **Target review:** 3.
 - **Traceability:** New BookLoop domain.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
 
 ## HU-12 — Log out
 
@@ -120,4 +120,4 @@ As a student, I want to end my session, so that I can protect access on a shared
 - **Acceptance 2:** Given invalid input or insufficient permission, when the operation is attempted, then: Previously authenticated pages cannot perform mutations after logout.
 - **Target review:** 1.
 - **Traceability:** LibraryFlow authentication concept.
-- **Done:** behavior implemented, persistence/permissions verified, evidence attached, PR reviewed and merged. The last two GitHub conditions remain pending.
+- **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.

@@ -1,3 +1,5 @@
+> Semana 1: ejecutar únicamente catálogo, búsqueda, detalle, alta y acceso, según `entregas/01_19_noviembre.md`. El recorrido completo descrito a continuación corresponde al objetivo final y se habilita gradualmente.
+
 # Guion de demostración final — 9 minutos
 
 Preparar PHP, ejecutar init una vez y guardar claves fuera del repositorio. Usar dos perfiles o ventanas de incógnito: prestador y lector. No mostrar claves en la grabación. Datos sintéticos.
