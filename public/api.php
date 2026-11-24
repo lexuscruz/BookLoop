@@ -50,7 +50,6 @@ try {
                 )->fetchAll(),
             ];
         } elseif ($kind === 'dashboard') {
-            fail('Panel disponible en semana 2.', 404);
             $u = required_user();
             $admin = $u['role'] === 'admin';
             $args = $admin ? [] : [$u['id'], $u['id']];
