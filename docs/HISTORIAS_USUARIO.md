@@ -1,6 +1,10 @@
 # User stories — BookLoop
 
-Historias en inglés, adaptadas al dominio BookLoop. Prioridad: Must. Describen el MVP y sus criterios; no son una declaración de que todas estén terminadas en el corte publicado. En `STAGE=1` están habilitadas HU-01, HU-02, HU-03 y HU-12; HU-04 tiene solo alta de ejemplares. HU-05 a HU-11 y edición/baja de HU-04 corresponden a las siguientes revisiones. Consultar `PLAN_SEMANAL.md` para el estado y `evidencias/semana1-verificacion.md` para las pruebas de esta etapa.
+Historias en inglés adaptadas al dominio BookLoop. En esta rama de Semana 2 están
+implementadas HU-01 a HU-08 y HU-12, con 46 pruebas HTTP aprobadas. HU-09 a HU-11
+corresponden a devolución, historial y cierre posterior. Implementado no equivale a
+aceptado: faltan verificación visual/manual, revisión de PR e integración. Consultar
+`PLAN_SEMANAL.md` y `evidencias/semana2-prestamos.md`.
 
 ## HU-01 — Secure registration and login
 
@@ -121,3 +125,4 @@ As a student, I want to end my session, so that I can protect access on a shared
 - **Target review:** 1.
 - **Traceability:** LibraryFlow authentication concept.
 - **Definition of Done:** implement the behavior, verify persistence and permissions, attach evidence, and review/merge its PR. This is an acceptance checklist; consult the backlog for the current status.
+

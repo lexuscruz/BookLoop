@@ -1,3 +1,16 @@
+# Pruebas de Semana 2
+
+Ejecución del 24/11/2026: **46 aprobadas, 0 fallos**, con PHP 8.4.27 y SQLite temporal.
+Ejecutar `python tests/integration.py --php php` desde la raíz.
+Ver [resultados y matriz manual](evidencias/semana2-prestamos.md).
+Las pruebas cubren el alcance de esta rama; las devoluciones siguen pendientes.
+La verificación visual de Semana 2 no se pudo ejecutar por bloqueo de Chromium.
+
+El siguiente registro conserva los resultados históricos de Semana 1; sus capturas
+no prueban los cambios actuales.
+
+---
+
 # Pruebas del corte publicado — Semana 1
 
 Versión: `STAGE=1`; código funcional base `f677003`. Última ejecución HTTP: 18/11/2026, con PHP 8.4.24, Python 3.12 y SQLite/PDO en Work. **8 casos aprobados, 0 fallos.** La salida coincide con `evidencias/pruebas-http.txt`.
@@ -45,3 +58,4 @@ Las comprobaciones con navegador automatizado se identifican como tales; no se p
 Para Semana 2, documentar al menos cinco pruebas manuales (dos negativas) sobre el CRUD y el flujo de préstamo incorporados. Para la revisión final, completar ocho casos funcionales (tres negativos), exclusividad de préstamos, devolución e historial, además de la demostración docente y el release.
 
 La revisión responsive con navegador no sustituye una comprobación en un teléfono físico. El servidor PHP integrado se usa solo para la demostración académica.
+

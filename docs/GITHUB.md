@@ -29,8 +29,23 @@ La guía mantiene el PR aun trabajando solo. La revisión por un integrante dist
 
 ## Próximas revisiones
 
-Para el 26/11, crear `feature/catalog-crud` desde `develop` actualizada e incorporar edición/bajas. Probar y abrir su PR. Tras integrarlo, crear `feature/loan-requests` desde la nueva `develop` para solicitudes, aprobación/rechazo y préstamo activo. Son dos PR adicionales con cambios funcionales distintos.
+Para el 26/11 se prepararon tres PR dependientes con commits separados:
+
+| Orden | Rama | Base inicial | Contenido |
+| --- | --- | --- | --- |
+| 1 | feature/readable-code-cdn | develop | Formato y Tailwind por CDN |
+| 2 | feature/catalog-crud | feature/readable-code-cdn | CRUD con permisos |
+| 3 | feature/loan-requests | feature/catalog-crud | Solicitudes y préstamos activos |
+
+Se encadenan para que cada diff muestre solo su alcance. Revisar e integrar primero
+el PR 1 en develop; después cambiar la base del PR 2 a develop y verificarlo antes
+de integrarlo. Repetir con el PR 3. Usar merge commit para conservar las dependencias;
+si se usa squash, habrá que actualizar las ramas dependientes y revisar el diff.
+La publicación no representa aprobación ni merge. Conservar ramas mientras haya PR
+que dependan de ellas. Para cumplir la revisión 2, CRUD y préstamos deben terminar
+integrados a develop. No se modifica master con estos PR.
 
 Para el 03/12, incorporar devoluciones e historial en `feature/returns-history`, verificar negativos y permisos y cerrar su PR. Después crear `release/1.0.0` desde `develop`, estabilizar, abrir PR hacia `master`, etiquetar allí `v1.0.0` tras la aceptación y reintegrar los ajustes a `develop` mediante PR. No publicar la etiqueta final ahora ni hacer commits directos a `master`.
 
 Revisar siempre la selección de archivos: se versionan código, esquema/semilla y evidencias sin secretos. Las bases SQLite, sesiones, credenciales y datos privados permanecen locales.
+
