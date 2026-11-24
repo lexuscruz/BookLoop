@@ -72,7 +72,13 @@ with tempfile.TemporaryDirectory() as tmp:
                 response = self.opener.open(req)
             except urllib.error.HTTPError as e:
                 response = e
-            data = json.load(response)
+            raw = response.read()
+            try:
+                data = json.loads(raw)
+            except ValueError as error:
+                raise AssertionError(
+                    f"{action}: response is not JSON: {raw!r}"
+                ) from error
             assert response.status == expected, (action, response.status, data)
             if "csrf" in data:
                 self.csrf = data["csrf"]
@@ -130,6 +136,112 @@ with tempfile.TemporaryDirectory() as tmp:
                 name="Duplicate",
                 email="lector@bookloop.test",
                 password="Valid!123",
+            ),
+        )
+        book = owner.post(
+            "book_save", title="CRUD demo", author="Demo", genre="Prueba"
+        )["id"]
+        record(
+            "C01 Create book persists",
+            lambda: check(
+                guest.get(f"view=detail&id={book}")["book"]["title"] == "CRUD demo"
+            ),
+        )
+        record(
+            "C02 Duplicate book rejected",
+            lambda: owner.post(
+                "book_save",
+                expected=422,
+                title="CRUD demo",
+                author="Demo",
+                genre="Prueba",
+            ),
+        )
+        record(
+            "C03 Other student cannot edit book",
+            lambda: reader.post(
+                "book_save",
+                expected=403,
+                id=book,
+                title="Bad",
+                author="Demo",
+                genre="Prueba",
+            ),
+        )
+        record(
+            "C04 Edit book",
+            lambda: owner.post(
+                "book_save",
+                id=book,
+                title="CRUD updated",
+                author="Demo",
+                genre="Prueba",
+            ),
+        )
+        record(
+            "C05 Edit survives a fresh HTTP client",
+            lambda: check(
+                Client().get(f"view=detail&id={book}")["book"]["title"]
+                == "CRUD updated"
+            ),
+        )
+        copy = owner.post("copy_save", book_id=book, condition="Bueno")["id"]
+        record(
+            "C06 Other student cannot edit copy",
+            lambda: reader.post("copy_save", expected=403, id=copy, condition="Usado"),
+        )
+        record(
+            "C07 Invalid physical condition rejected",
+            lambda: owner.post("copy_save", expected=422, id=copy, condition="Roto"),
+        )
+        record(
+            "C08 Edit physical condition",
+            lambda: owner.post("copy_save", id=copy, condition="Usado"),
+        )
+        record(
+            "C09 Edited condition persists",
+            lambda: check(
+                guest.get(f"view=detail&id={book}")["copies"][0]["condition"] == "Usado"
+            ),
+        )
+        record(
+            "C10 Other student cannot archive copy",
+            lambda: reader.post("copy_delete", expected=403, id=copy),
+        )
+        record("C11 Owner archives copy", lambda: owner.post("copy_delete", id=copy))
+        record(
+            "C12 Archived copy hidden from detail",
+            lambda: check(guest.get(f"view=detail&id={book}")["copies"] == []),
+        )
+        record(
+            "C13 Student cannot archive catalog book",
+            lambda: owner.post("book_delete", expected=403, id=book),
+        )
+        record(
+            "C14 Administrator archives book",
+            lambda: admin.post("book_delete", id=book),
+        )
+        record(
+            "C15 Archived book absent from catalog",
+            lambda: check(
+                all(b["id"] != book for b in guest.get("view=catalog")["books"])
+            ),
+        )
+        record(
+            "C16 Cannot add copy to archived book",
+            lambda: owner.post(
+                "copy_save", expected=404, book_id=book, condition="Bueno"
+            ),
+        )
+        record(
+            "C17 Missing book rejected",
+            lambda: owner.post(
+                "book_save",
+                expected=404,
+                id=999999,
+                title="Missing",
+                author="Demo",
+                genre="Prueba",
             ),
         )
         if args.stage == 1:

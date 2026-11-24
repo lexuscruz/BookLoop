@@ -214,8 +214,8 @@ async function catalog(token) {
 async function detail(id, token) {
   const { book: b, copies } = await api({ view: 'detail', id });
   if (token !== routeVersion) return;
-  const admin = false;
-  const editor = false;
+  const admin = session.user?.role === 'admin';
+  const editor = admin || session.user?.id === b.creator_id;
   $('#app').innerHTML = /* HTML */ `<a
       href="#catalog"
       class="inline-block mt-8 text-sm text-stone-500"
@@ -266,7 +266,20 @@ async function detail(id, token) {
                         c.status === 'available'
                           ? owner
                             ? /* HTML */ `
-                                <span class="text-sm text-stone-500">Tu ejemplar</span>
+                                <button
+                                  class="${secondary}"
+                                  data-edit-copy="${c.id}"
+                                  data-condition="${esc(c.condition)}"
+                                >
+                                  Editar estado físico
+                                </button>
+                                <button
+                                  class="${secondary}"
+                                  data-action="copy_delete"
+                                  data-id="${c.id}"
+                                >
+                                  Retirar ejemplar
+                                </button>
                               `
                             : /* HTML */ `
                                 <span class="text-sm text-stone-500">
