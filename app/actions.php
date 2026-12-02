@@ -63,13 +63,7 @@ function action(string $action, array $d): array
         session_regenerate_id(true);
         return ['ok' => true];
     }
-    if (in_array($action, ['book_delete', 'copy_delete'], true)) {
-        fail('CRUD de edición y bajas disponible en semana 2.', 404);
-    }
     if ($action === 'book_save') {
-        if ($id) {
-            fail('Edición disponible en semana 2.', 404);
-        }
         $title = field($d, 'title');
         $author = field($d, 'author');
         $genre = field($d, 'genre', 50);
@@ -134,9 +128,6 @@ function action(string $action, array $d): array
         });
     }
     if ($action === 'copy_save') {
-        if ($id) {
-            fail('Edición disponible en semana 2.', 404);
-        }
         $condition = field($d, 'condition');
         if (!in_array($condition, ['Nuevo', 'Bueno', 'Usado'], true)) {
             fail('Condición inválida.');

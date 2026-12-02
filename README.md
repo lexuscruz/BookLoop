@@ -1,4 +1,4 @@
-> **Versión publicada: Semana 1 (`STAGE=1`).** Catálogo, búsqueda, detalle, alta y acceso. Consulta [el estado del corte](ESTADO_DE_ESTA_VERSION.md) y [la entrega del 19 de noviembre](docs/entregas/01_19_noviembre.md).
+> **Rama de revisión: CRUD de Semana 2 (`STAGE=1`, préstamos aún deshabilitados).** Catálogo, altas, edición y bajas con permisos. Consulta [el estado del corte](ESTADO_DE_ESTA_VERSION.md) y [la entrega del 19 de noviembre](docs/entregas/01_19_noviembre.md).
 
 # BookLoop — Préstamos de libros entre estudiantes
 
@@ -46,16 +46,18 @@ No abrir `index.html` con doble clic ni mediante Live Server: la API requiere PH
 - Catálogo público persistente, búsqueda por título/autor y filtros por género/disponibilidad.
 - Ficha del libro con sus ejemplares y disponibilidad.
 - Registro, inicio/cierre de sesión y persistencia de sesión.
-- Alta de una ficha de libro y de ejemplares propios, con validaciones del servidor.
+- Alta y edición de fichas propias (o por administrador); altas, edición y bajas de ejemplares propios.
+- Baja lógica de libros exclusiva del administrador; el historial se conserva.
 - Autorización de operaciones y protección CSRF.
 
 | Revisión | Alcance previsto | Estado en este repositorio |
 | --- | --- | --- |
 | 19/11/2026 | Catálogo, búsqueda, detalle, alta y acceso | Habilitado en `STAGE=1` |
-| 26/11/2026 | Edición/bajas, solicitudes, aprobación/rechazo y préstamo activo | Pendiente de incorporar por PR |
+| 26/11/2026 | Edición/bajas | Implementado en esta rama; pendiente de integrar |
+| 26/11/2026 | Solicitudes, aprobación/rechazo y préstamo activo | Siguiente PR |
 | 03/12/2026 | Devolución, historial y exclusividad de préstamos | Pendiente de incorporar y verificar |
 
-El esquema incluye desde ahora las entidades de solicitudes y préstamos para permitir la evolución de la base. Su presencia no significa que esos flujos estén habilitados. La etapa 1 responde 404 a operaciones de préstamos y edición/bajas.
+El esquema incluye desde ahora las entidades de solicitudes y préstamos para permitir la evolución de la base. Su presencia no significa que esos flujos estén habilitados. En este corte CRUD, las operaciones de préstamo siguen devolviendo 404. `STAGE` identifica el flujo de préstamos que ejecutan las pruebas; las reglas de negocio se habilitan en código.
 
 ## Tecnología y organización
 
@@ -78,7 +80,7 @@ HTML5, Tailwind CSS por CDN, Google Fonts, JavaScript sin framework, PHP puro y 
 python tests/integration.py --php php
 ```
 
-Requiere Python 3.10+ solo para las pruebas; no para usar el sistema. La suite inicia su propio servidor y elimina su base temporal al finalizar. Resultado de este corte: **8 pruebas aprobadas, 0 fallos**, reejecutadas el 18/11/2026. Salida: [pruebas-http.txt](docs/evidencias/pruebas-http.txt); contexto y alcance: [verificación de Semana 1](docs/evidencias/semana1-verificacion.md). La revisión de interfaz añadió 8 comprobaciones automatizadas aprobadas, 0 fallos, y capturas nuevas de escritorio y móvil. Estas pruebas no sustituyen la demostración de Bryan ante el docente ni la revisión del PR.
+Requiere Python 3.10+ solo para las pruebas; no para usar el sistema. La suite inicia su propio servidor y elimina su base temporal al finalizar. Resultado de esta rama: **25 pruebas HTTP aprobadas, 0 fallos**, ejecutadas el 24/11/2026. Incluyen 17 casos CRUD y los 8 de la base inicial. Registro: [CRUD de Semana 2](docs/evidencias/semana2-crud.md). Las evidencias visuales de Semana 1 son históricas; falta comprobar la interfaz de este avance en un navegador. Las pruebas automatizadas no equivalen a revisión docente.
 
 Para modificar el diseño, edita las clases Tailwind en `public/index.html` y `public/assets/app.js`; usa `public/assets/style.css` solo para los ajustes propios del proyecto. El CDN está fijado a la versión 4.1.18. Se usa para desarrollo y demostración, tal como permite la guía; un despliegue público estable requiere CSS compilado.
 
