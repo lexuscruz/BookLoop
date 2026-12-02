@@ -114,12 +114,14 @@ No se atribuyen las pruebas automatizadas a una revisión manual del docente.
 - [Arranque, recorrido y preguntas para Bryan](docs/GUIA_ENTREGA.md)
 - [Guion de 9 minutos](docs/DEMO.md)
 - [Pruebas y límites](docs/PRUEBAS.md)
+- [Matriz de resultados obtenidos](docs/MATRIZ_PRUEBAS_FINAL.md)
 - [Historias de usuario](docs/HISTORIAS_USUARIO.md)
 - [Modelo y relaciones](docs/MODELO_DATOS.md)
 - [Entrega final](docs/entregas/03_03_diciembre.md)
 - [Flujo de ramas y release](docs/GITHUB.md)
 
-Los PR #2, #3 y #4 ya se integraron por merge en develop. Las devoluciones y su
-evidencia se incorporan por un PR propio; la versión estable se propone después
-con release/1.0.0 hacia master. No se da por realizada una aprobación docente,
-merge de release o etiqueta final antes de que exista realmente.
+Los PR #2 al #5 están integrados en develop. El cierre estable se gestiona mediante
+[PR #6: release/1.0.0 hacia master](https://github.com/lexuscruz/BookLoop/pull/6).
+Consultar allí el estado de integración y en Tags la existencia de v1.0.0; VERSION
+no crea una etiqueta de Git. El cierre técnico no acredita aprobación docente ni
+el ensayo visual/manual que debe realizarse en la computadora de entrega.

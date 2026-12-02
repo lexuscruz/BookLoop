@@ -16,7 +16,7 @@ HU-01 a HU-12 tienen implementación y verificación automatizada. La devolució
 valida como dueño/admin, conserva el historial y permite otro préstamo de la copia.
 Los resultados anteriores permanecen como evidencia histórica con sus fechas.
 
-Pendientes de aceptación: ensayo visual/manual en computadora de entrega, demo
-ante el profesor, aprobación del PR de release, etiqueta v1.0.0 sobre master y
-sincronización posterior a develop. Consultar el estado de integración en GitHub.
+Pendientes de aceptación docente: ensayo visual/manual en computadora de entrega
+y demostración ante el profesor. El cierre de release, etiqueta y sincronización
+se consulta en GitHub; no se infiere de la presencia de VERSION.
 Las pruebas automáticas no se presentan como revisión humana ni como aprobación docente.
