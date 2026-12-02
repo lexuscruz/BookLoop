@@ -1,30 +1,31 @@
 # Plan de avances semanales
 
-Responsable único: Bryan Alessandro Peralta Gutierrez. Repositorio: https://github.com/lexuscruz/BookLoop.
+Responsable único: Bryan Alessandro Peralta Gutierrez.
+Repositorio: https://github.com/lexuscruz/BookLoop.
+Estado de esta rama al 24/11/2026: Semana 2 (`STAGE=2`), propuesta para revisión.
 
-El repositorio contiene una sola aplicación que evoluciona. Estado actual: Semana 1 (`STAGE=1`). Las versiones preparadas fuera de este repositorio no se presentan como funcionalidad ya incorporada ni como trabajo en fechas futuras.
-
-| Revisión | Valor | Alcance | Estado actual |
+| Revisión | Valor | Alcance | Estado |
 | --- | --- | --- | --- |
-| 19/11/2026 | 25 | Catálogo, detalle, alta, acceso, búsqueda local, modelo e historias | Código publicado; cierre de evidencias mediante `feature/entrega-1-evidencias` |
-| 26/11/2026 | 35 | CRUD de libros/ejemplares y solicitud → aprobación → préstamo activo | Pendiente; dos PR separados: `feature/catalog-crud` y `feature/loan-requests` |
-| 03/12/2026 | 40 | Devolución, historial, exclusividad, pruebas y release | Pendiente; `feature/returns-history` y `release/1.0.0` |
+| 19/11 | 25 | Catálogo, alta, acceso, historias y modelo | PR #1 integrado; evidencia histórica |
+| 26/11 | 35 | CRUD, solicitudes, aprobación/rechazo y préstamo activo | Implementado; 46 pruebas HTTP aprobadas; PR pendientes de integrar |
+| 03/12 | 40 | Devolución, historial y release | Pendiente de implementar |
 
-## Backlog versionado
+| Historias | Estado técnico en esta rama | Aceptación |
+| --- | --- | --- |
+| HU-01, HU-02, HU-03, HU-12 | Base conservada | Evidencia de Semana 1 |
+| HU-04, HU-05, HU-06 | CRUD y permisos implementados | Pruebas HTTP aprobadas; revisión manual/PR pendiente |
+| HU-07, HU-08 | Solicitud y decisión con entrega implementadas | Pruebas HTTP aprobadas; revisión manual/PR pendiente |
+| HU-09, HU-10, HU-11 | Pendientes para Semana 3 | No marcar como terminadas |
 
-| Historias | Prioridad | Estado en `STAGE=1` | Revisión objetivo |
-| --- | --- | --- | --- |
-| HU-01, HU-02, HU-03, HU-12 | Must | Habilitadas; verificación técnica de Semana 1 documentada | 1 |
-| HU-04 | Must | Alta de ejemplares habilitada; edición/baja pendientes | 2 |
-| HU-05, HU-06, HU-07, HU-08 | Must | Pendientes de incorporar | 2 |
-| HU-09, HU-10, HU-11 | Must | Pendientes de incorporar | 3 |
+## Integración de los avances
 
-## Evidencias y trazabilidad
+Limpieza y formato, CRUD y préstamos se proponen en tres PR encadenados.
+Revisar e integrar en ese orden; tras integrar cada dependencia, cambiar la base
+del siguiente PR a develop y comprobar su diff. No fusionar directamente a master.
+Esto permite preparar todo sin esperar a cada revisión; las dependencias deben
+quedar integradas en develop para cumplir el flujo final de la guía.
 
-- Semana 1: código base `f677003`, historias, modelo, capturas y prueba HTTP de 8 casos. El primer PR agrega correcciones documentales y verificaciones reales; no se atribuye la creación original del catálogo a ese PR ni se reescribe el historial.
-- Semana 2: dos PR nuevos integrados a `develop`, separados por funcionalidad; persistencia, permisos y cinco pruebas manuales documentadas, dos negativas.
-- Semana 3: ocho pruebas funcionales, tres negativas; estabilización, `release/1.0.0` → `master`, reintegración a `develop`, etiqueta `v1.0.0` y demo de 8–10 minutos.
-
-Cada feature nace de `develop` actualizada y vuelve por PR. Trabajando solo, registrar la autorrevisión técnica; no inventar un aprobador externo. Conservar `storage/` local al actualizar y excluirla de Git.
-
-Las fechas del calendario son fechas de revisión docente; no acreditan revisiones ya realizadas. Registrar solo cambios, pruebas y merges que efectivamente ocurran.
+Falta ejecutar y documentar cinco pruebas manuales, dos negativas, y presentar la
+revisión del 26/11. La prueba visual automatizada fue bloqueada por el entorno.
+Para el 03/12, implementar devoluciones/restaurar disponibilidad, verificar historial,
+preparar release/1.0.0 hacia master, sincronizar develop y crear v1.0.0 tras aceptación.

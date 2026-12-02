@@ -167,5 +167,63 @@ function action(string $action, array $d): array
             return ['ok' => true];
         });
     }
+    if ($action === 'request') {
+        return transaction(function () use ($uid, $id) {
+            $c = find_copy($id);
+            if ((int) $c['owner_id'] === $uid) {
+                fail('No puedes solicitar tu propio ejemplar.');
+            }
+            if ($c['status'] !== 'available' || $c['book_archived']) {
+                fail('El ejemplar no está disponible.', 409);
+            }
+            if (
+                query(
+                    "SELECT id FROM requests WHERE copy_id=? AND borrower_id=? AND status='pending'",
+                    [$id, $uid],
+                )->fetch()
+            ) {
+                fail('Ya tienes una solicitud pendiente.', 409);
+            }
+            query('INSERT INTO requests(copy_id,borrower_id) VALUES(?,?)', [$id, $uid]);
+            return ['id' => (int) db()->lastInsertId()];
+        });
+    }
+    if (in_array($action, ['approve', 'reject'], true)) {
+        return transaction(function () use ($u, $id, $d, $action) {
+            $r = query('SELECT * FROM requests WHERE id=?', [$id])->fetch();
+            if (!$r) {
+                fail('Solicitud no encontrada.', 404);
+            }
+            $c = find_copy((int) $r['copy_id']);
+            owns($u, (int) $c['owner_id']);
+            if ($r['status'] !== 'pending') {
+                fail('La solicitud ya fue atendida.', 409);
+            }
+            if ($action === 'reject') {
+                query("UPDATE requests SET status='rejected' WHERE id=?", [$id]);
+                return ['ok' => true];
+            }
+            if ($c['status'] !== 'available' || $c['book_archived']) {
+                fail('El ejemplar ya no está disponible.', 409);
+            }
+            $start = valid_date(field($d, 'delivered_at'));
+            $due = valid_date(field($d, 'due_at'));
+            if ($start > date('Y-m-d') || $due < $start) {
+                fail(
+                    'La entrega no puede ser futura y la devolución prevista debe ser posterior o igual a la entrega.',
+                );
+            }
+            query(
+                'INSERT INTO loans(request_id,copy_id,borrower_id,delivered_at,due_at) VALUES(?,?,?,?,?)',
+                [$id, $c['id'], $r['borrower_id'], $start, $due],
+            );
+            query("UPDATE copies SET status='loaned' WHERE id=?", [$c['id']]);
+            query("UPDATE requests SET status='approved' WHERE id=?", [$id]);
+            query("UPDATE requests SET status='rejected' WHERE copy_id=? AND status='pending'", [
+                $c['id'],
+            ]);
+            return ['ok' => true];
+        });
+    }
     fail('Operación no incluida en este corte semanal.', 404);
 }

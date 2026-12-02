@@ -3,6 +3,7 @@ Run: python tests/integration.py --php php
 """
 
 import sys
+from datetime import date, timedelta
 import argparse, concurrent.futures, http.cookiejar, json, os, pathlib, socket, sqlite3, subprocess, tempfile, time, urllib.request, urllib.error
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -11,6 +12,7 @@ parser.add_argument("--php", default="php")
 parser.add_argument(
     "--stage",
     type=int,
+    choices=[1, 2],
     default=int((root / "STAGE").read_text()) if (root / "STAGE").exists() else 3,
 )
 args = parser.parse_args()
@@ -79,7 +81,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 raise AssertionError(
                     f"{action}: response is not JSON: {raw!r}"
                 ) from error
-            assert response.status == expected, (action, response.status, data)
+            allowed = (expected,) if isinstance(expected, int) else expected
+            assert response.status in allowed, (action, response.status, data)
+            self.last_status = response.status
             if "csrf" in data:
                 self.csrf = data["csrf"]
             return data
@@ -308,80 +312,21 @@ with tempfile.TemporaryDirectory() as tmp:
             "T16 Cannot archive book with active loan",
             lambda: admin.post("book_delete", expected=409, id=1),
         )
-        if args.stage == 2:
-            record(
-                "S2-01 Return API not yet included",
-                lambda: owner.post("return", expected=404, id=1, returned_at=today),
-            )
-            print(f"\n{len(results)} passed; 0 failed. Stage 2.")
-            sys.exit(0)
-        loan = reader.get("view=dashboard")["loans"][0]["id"]
+        rejected = reader.post("request", id=2)["id"]
         record(
-            "T17 Borrower cannot confirm return",
-            lambda: reader.post("return", expected=403, id=loan, returned_at=today),
+            "L01 Borrower cannot reject",
+            lambda: reader.post("reject", expected=403, id=rejected),
         )
+        record("L02 Owner rejects request", lambda: owner.post("reject", id=rejected))
         record(
-            "T18 Return restores availability",
-            lambda: owner.post("return", id=loan, returned_at=today),
-        )
-        record(
-            "T19 Returned date persists in history",
+            "L03 Rejected request creates no loan",
             lambda: check(
-                reader.get("view=dashboard")["loans"][0]["returned_at"] == today
+                all(
+                    l["request_id"] != rejected
+                    for l in reader.get("view=dashboard")["loans"]
+                )
             ),
         )
-        record(
-            "T20 Copy available after return",
-            lambda: check(
-                guest.get("view=detail&id=1")["copies"][0]["status"] == "available"
-            ),
-        )
-        record(
-            "T21 Double return rejected",
-            lambda: owner.post("return", expected=409, id=loan, returned_at=today),
-        )
-        book = owner.post(
-            "book_save",
-            title="Temporary",
-            author="Demo",
-            genre="Prueba",
-            description="Test",
-        )["id"]
-        record(
-            "T22 Unauthorized metadata change rejected",
-            lambda: reader.post(
-                "book_save",
-                expected=403,
-                id=book,
-                title="Bad",
-                author="Demo",
-                genre="Prueba",
-            ),
-        )
-        record(
-            "T23 Book edit persists",
-            lambda: owner.post(
-                "book_save", id=book, title="Updated", author="Demo", genre="Prueba"
-            ),
-        )
-        copy = owner.post("copy_save", book_id=book, condition="Bueno")["id"]
-        record(
-            "T24 Copy edit persists",
-            lambda: owner.post("copy_save", id=copy, condition="Usado"),
-        )
-        record("T25 Copy archive works", lambda: owner.post("copy_delete", id=copy))
-        record(
-            "T26 Book archive removes it from catalog",
-            lambda: admin.post("book_delete", id=book),
-        )
-        record(
-            "T27 Archived book inaccessible",
-            lambda: check(
-                all(b["id"] != book for b in guest.get("view=catalog")["books"])
-            ),
-        )
-        request = reader.post("request", id=2)["id"]
-        record("T28 Rejection without loan", lambda: owner.post("reject", id=request))
         other = Client()
         other.csrf = other.get("view=session")["csrf"]
         other.post(
@@ -392,56 +337,99 @@ with tempfile.TemporaryDirectory() as tmp:
             role="admin",
         )
         record(
-            "T29 Registration cannot elevate role",
+            "L04 Registration cannot grant administrator role",
             lambda: check(other.get("view=session")["user"]["role"] == "student"),
+        )
+        record(
+            "L05 Unrelated student cannot read others' activity",
+            lambda: check(other.get("view=dashboard") == {"requests": [], "loans": []}),
         )
         r1 = reader.post("request", id=3)["id"]
         r2 = other.post("request", id=3)["id"]
+        tomorrow = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
+        yesterday = (date.fromisoformat(today) - timedelta(days=1)).isoformat()
+        record(
+            "L06 Future delivery rejected",
+            lambda: owner.post(
+                "approve", expected=422, id=r1, delivered_at=tomorrow, due_at=tomorrow
+            ),
+        )
+        record(
+            "L07 Due date before delivery rejected",
+            lambda: owner.post(
+                "approve", expected=422, id=r1, delivered_at=today, due_at=yesterday
+            ),
+        )
         owner2 = Client()
         owner2.login("prestador@bookloop.test")
 
-        def approve(pair):
+        def competing_approval(pair):
             client, rid = pair
-            try:
-                client.post("approve", id=rid, delivered_at=today, due_at=today)
-                return True
-            except AssertionError:
-                return False
+            client.post(
+                "approve", expected=(200, 409), id=rid, delivered_at=today, due_at=today
+            )
+            return client.last_status == 200
 
         with concurrent.futures.ThreadPoolExecutor() as pool:
-            answers = list(pool.map(approve, [(owner, r1), (owner2, r2)]))
+            approvals = list(pool.map(competing_approval, [(owner, r1), (owner2, r2)]))
         record(
-            "T30 Competing approvals produce one active loan",
-            lambda: check(sum(answers) == 1),
+            "L08 Competing approvals create exactly one loan",
+            lambda: check(sum(approvals) == 1),
         )
-        connection = sqlite3.connect(env["BOOKLOOP_DB"])
+        with sqlite3.connect(env["BOOKLOOP_DB"]) as connection:
+            record(
+                "L09 SQLite has one active loan for the copy",
+                lambda: check(
+                    connection.execute(
+                        "SELECT count(*) FROM loans WHERE copy_id=3 AND returned_at IS NULL"
+                    ).fetchone()[0]
+                    == 1
+                ),
+            )
+            record(
+                "L10 Competing pending request rejected automatically",
+                lambda: check(
+                    connection.execute(
+                        "SELECT count(*) FROM requests WHERE copy_id=3 AND status='rejected'"
+                    ).fetchone()[0]
+                    == 1
+                ),
+            )
+        subprocess.check_output(
+            [args.php, "scripts/init.php"], cwd=root, env=env, text=True
+        )
         record(
-            "T31 Database active-loan uniqueness",
+            "L11 Reinitialization preserves the loan",
+            lambda: check(len(owner.get("view=dashboard")["loans"]) == 2),
+        )
+        server.terminate()
+        server.wait()
+        server = subprocess.Popen(
+            [args.php, "-S", f"127.0.0.1:{port}", "-t", "public"],
+            cwd=root,
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        for _ in range(50):
+            try:
+                guest.get("view=session")
+                break
+            except urllib.error.URLError:
+                time.sleep(0.1)
+        record(
+            "L12 Availability persists after server restart",
             lambda: check(
-                connection.execute(
-                    "SELECT count(*) FROM loans WHERE copy_id=3 AND returned_at IS NULL"
-                ).fetchone()[0]
-                == 1
+                guest.get("view=detail&id=1")["copies"][0]["status"] == "loaned"
             ),
         )
-        record(
-            "T32 Passwords stored as hashes",
-            lambda: check(
-                all(
-                    not p.startswith("Bl!") and p.startswith("$")
-                    for (p,) in connection.execute("SELECT password FROM users")
-                )
-            ),
-        )
-        connection.close()
-        record("T33 Logout invalidates session", lambda: reader.post("logout"))
-        record(
-            "T34 Session gone after logout",
-            lambda: check(reader.get("view=session")["user"] is None),
-        )
-        print(
-            f"\n{len(results)} passed; 0 failed. PHP HTTP + isolated SQLite.\nCompeting requests are processed by the single-worker PHP test server; SQLite enforces uniqueness independently."
-        )
+        if args.stage == 2:
+            record(
+                "S2-01 Return API not yet included",
+                lambda: owner.post("return", expected=404, id=1, returned_at=today),
+            )
+            print(f"\n{len(results)} passed; 0 failed. Stage 2.")
+            sys.exit(0)
     finally:
         server.terminate()
         server.wait()

@@ -282,9 +282,9 @@ async function detail(id, token) {
                                 </button>
                               `
                             : /* HTML */ `
-                                <span class="text-sm text-stone-500">
-                                  Préstamos en la siguiente revisión
-                                </span>
+                                <button class="${button}" data-action="request" data-id="${c.id}">
+                                  Solicitar préstamo
+                                </button>
                               `
                           : ''
                       }
@@ -518,6 +518,119 @@ ${esc(b.description)}</textarea>
     notify('Ficha guardada. Agrega un ejemplar para ofrecerlo en préstamo.');
   });
 }
+async function dashboard(token) {
+  if (!requireLogin()) return;
+  const d = await api({ view: 'dashboard' });
+  if (token !== routeVersion) return;
+  const manage = (x) => session.user.role === 'admin' || session.user.id === x.owner_id;
+  const active = d.loans.filter((l) => !l.returned_at);
+  const overdue = active.filter((l) => l.due_at < session.today);
+  const loanCard = (l) =>
+    /* HTML */ `<article class="rounded-xl border border-stone-200 bg-white p-5">
+      <div class="flex flex-wrap justify-between gap-4">
+        <div>
+          <h3 class="font-semibold text-lg">
+            ${esc(l.title)} <span class="text-sm text-stone-500">#${l.copy_id}</span>
+          </h3>
+          <p class="text-sm text-stone-500 mt-2">${esc(l.owner)} → ${esc(l.borrower)}</p>
+        </div>
+        <span class="${badge}"
+          >${l.returned_at ? 'Devuelto' : l.due_at < session.today ? 'Vencido' : 'Activo'}</span
+        >
+      </div>
+      <p class="text-sm mt-4">
+        Entrega: ${esc(l.delivered_at)} · Prevista:
+        ${esc(l.due_at)}${l.returned_at ? ` · Devolución: ${esc(l.returned_at)}` : ''}
+      </p>
+      ${
+        !l.returned_at && manage(l)
+          ? /* HTML */ `
+              <span class="text-sm text-stone-500 mt-4">
+                Devoluciones en revisión 3
+              </span>
+            `
+          : ''
+      }
+    </article>`;
+  $('#app').innerHTML =
+    heading(
+      'Tu actividad',
+      session.user.role === 'admin' ? 'Administrar préstamos' : 'Mis préstamos',
+      'Solicitudes, entregas e historias que continúan.',
+    ) +
+    /* HTML */ `<div class="grid gap-4 sm:grid-cols-3 mb-10">
+        ${[
+          [active.length, 'Préstamos activos'],
+          [d.requests.filter((r) => r.status === 'pending').length, 'Solicitudes pendientes'],
+          [overdue.length, 'Devoluciones vencidas'],
+        ]
+          .map(
+            ([n, t]) =>
+              /* HTML */ `<div class="rounded-2xl bg-emerald-50 p-6">
+                <p class="serif text-5xl text-emerald-900">${n}</p>
+                <p class="text-sm mt-2">${t}</p>
+              </div>`,
+          )
+          .join('')}
+      </div>
+      <section>
+        <h2 class="text-3xl mb-5">Solicitudes</h2>
+        <div class="grid gap-4">
+          ${
+            d.requests.length
+              ? d.requests
+                  .map(
+                    (r) =>
+                      /* HTML */ `<article
+                        class="rounded-xl border border-stone-200 bg-white p-5 flex flex-wrap justify-between items-center gap-4"
+                      >
+                        <div>
+                          <h3 class="font-semibold">${esc(r.title)} · Ejemplar #${r.copy_id}</h3>
+                          <p class="text-sm text-stone-500 mt-1">
+                            Solicita: ${esc(r.borrower)} ·
+                            ${{ pending: 'Pendiente', approved: 'Aprobada', rejected: 'Rechazada' }[r.status]}
+                          </p>
+                        </div>
+                        ${
+                          r.status === 'pending' && manage(r)
+                            ? /* HTML */ `
+                                <div class="flex gap-2">
+                                  <button class="${button}" data-action="approve" data-id="${r.id}">
+                                    Aprobar y entregar
+                                  </button>
+                                  <button class="${secondary}" data-action="reject" data-id="${r.id}">
+                                    Rechazar
+                                  </button>
+                                </div>
+                              `
+                            : ''
+                        }
+                      </article>`,
+                  )
+                  .join('')
+              : '<p class="text-stone-500">Aún no tienes solicitudes. Explora el catálogo para comenzar.</p>'
+          }
+        </div>
+      </section>
+      <section class="mt-10">
+        <h2 class="text-3xl mb-5">Préstamos activos</h2>
+        <div class="grid gap-4">
+          ${active.map(loanCard).join('') || '<p class="text-stone-500">No hay préstamos activos.</p>'}
+        </div>
+      </section>
+      <section class="mt-10">
+        <h2 class="text-3xl mb-5">Historial de devoluciones</h2>
+        <div class="grid gap-4">
+          ${
+            d.loans
+              .filter((l) => l.returned_at)
+              .map(loanCard)
+              .join('') || '<p class="text-stone-500">Tus devoluciones aparecerán aquí.</p>'
+          }
+        </div>
+      </section>`;
+  bindActions();
+}
 async function render() {
   const token = ++routeVersion;
   const [page, id] = location.hash.slice(1).split('/');
@@ -525,7 +638,7 @@ async function render() {
     if (page === 'book') await detail(Number(id), token);
     else if (page === 'new' || page === 'edit') await bookForm(Number(id) || 0, token);
     else if (page === 'login' || page === 'register') auth(page === 'register');
-    else if (page === 'dashboard') location.hash = 'catalog';
+    else if (page === 'dashboard') await dashboard(token);
     else await catalog(token);
   } catch (e) {
     notify(e.message, true);
