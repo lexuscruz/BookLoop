@@ -1,52 +1,29 @@
-# GitHub: publicación y revisiones reales
+# GitHub y cierre de versión
 
-Este paquete no ha sido publicado. LibraryFlow permanece intacto. Hace falta la URL de un repositorio nuevo llamado, por ejemplo, BookLoop; no usar el remoto compartido de LibraryFlow. GitHub es el entregable oficial: este ZIP es un paquete de preparación, no sustituye el repositorio.
+Repositorio privado: https://github.com/lexuscruz/BookLoop.
+Responsable único: Bryan Alessandro Peralta Gutierrez.
 
-## Primera revisión
+| PR | Cambio | Estado |
+| --- | --- | --- |
+| [#1](https://github.com/lexuscruz/BookLoop/pull/1) | Evidencias de Semana 1 | Integrado en develop |
+| [#2](https://github.com/lexuscruz/BookLoop/pull/2) | Formato y Tailwind por CDN | Integrado en develop |
+| [#3](https://github.com/lexuscruz/BookLoop/pull/3) | CRUD y permisos | Integrado en develop |
+| [#4](https://github.com/lexuscruz/BookLoop/pull/4) | Solicitudes y préstamos activos | Integrado en develop |
 
-Crear un repositorio vacío y copiar únicamente el contenido de semana_1 al directorio local BookLoop. Desde PowerShell en ese directorio:
+Los PR #3 y #4 se cambiaron de su base temporal a develop antes de fusionarlos.
+Se conservaron sus commits mediante merge. No hubo push forzado ni borrado de ramas.
+La verificación HTTP de Semana 2 volvió a pasar 46 casos antes de integrarlos.
 
-```powershell
-git init -b master
-git add .gitignore README.md docs database .github
-git commit -m "docs: define BookLoop scope, stories and data model"
-git branch develop
-git switch develop
-git switch -c feature/catalog-foundation
-git add .
-git commit -m "feat: implement searchable catalog and authentication"
-git remote add origin URL_DEL_REPOSITORIO_NUEVO
-git push -u origin master
-git push -u origin develop
-git push -u origin feature/catalog-foundation
-```
+## Devoluciones y preparación final
 
-Reemplazar URL_DEL_REPOSITORIO_NUEVO por la URL real; no ejecutar ese marcador literalmente. Abrir PR feature/catalog-foundation → develop. Añadir capturas y resultado de pruebas, solicitar revisión a un integrante real e integrar después de su revisión. No inventar aprobación ni revisar el propio PR como si fuera otra persona. Proteger ramas si el plan lo permite.
+feature/returns-history parte del develop que contiene los PR anteriores.
+Contiene commits separados para devolución, pruebas, controles CI y documentación.
+Su PR vuelve a develop. La prueba final tiene 65 casos, incluidos 20 de devolución,
+historial y permisos; la comprobación visual de este entorno no se pudo ejecutar.
 
-## Segunda revisión
-
-Actualizar develop después del merge:
-
-```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c feature/catalog-crud
-```
-
-Incorporar el contenido de `02A_CRUD_para_PR` conservando `.git` y `storage`. Este corte habilita edición y bajas de libros/ejemplares que no están disponibles en Semana 1. Revisar el diff, ejecutar pruebas, registrar capturas, commit, push y PR a develop. Después de revisión y merge, crear `feature/loan-requests` desde develop actualizado e incorporar `02B_Semana_2`. Este segundo corte añade solicitudes y aprobación/rechazo con préstamo activo. Probar y abrir el segundo PR. Ambos deben tener revisión y cambios reales.
-
-## Tercera revisión
-
-Crear feature/returns-history desde develop actualizado; incorporar semana_3, probar devoluciones y negativos, registrar resultados y PR. Después de su revisión y merge:
-
-```powershell
-git switch develop
-git pull --ff-only origin develop
-git switch -c release/1.0.0
-git push -u origin release/1.0.0
-```
-
-Abrir PR release/1.0.0 → master. Solo tras aceptación y merge:
+El siguiente PR sale de release/1.0.0 hacia master. Antes de fusionarlo, revisar
+código/evidencia y ejecutar el guion de demo. No hacer commits directos a master.
+Tras aceptar y fusionar el release, actualizar master y crear la etiqueta:
 
 ```powershell
 git fetch origin
@@ -56,14 +33,10 @@ git tag -a v1.0.0 -m "BookLoop 1.0.0"
 git push origin v1.0.0
 ```
 
-Reintegrar ajustes de release a develop mediante PR. Si no hay diferencias, dejar evidencia de la comparación y seguir la indicación docente para registrar sincronización. Nunca fingir un merge sin cambios ni commits fechados retroactivamente.
+Ejecutar esos comandos de etiqueta solo si v1.0.0 no existe y el release ya se integró.
+Después abrir un PR master → develop para sincronizar el cierre. Si no hay diferencias
+de contenido, registrar la comparación; no inventar un cambio funcional.
 
-## Texto sugerido de PR (en inglés)
-
-Title: feat(catalog): implement BookLoop catalog and authentication
-
-Implements a searchable local catalog, book details, book creation and session-based authentication. Adapts LibraryFlow user-story concepts to physical student loans using plain PHP and SQLite as required by the course.
-
-Verification: attach the actual test command/output and screenshots for this branch. Database data persists after reload. No personal data or generated credentials are committed.
-
-Pending: record reviewer feedback, integrate subsequent loan and return milestones, and publish the final release after acceptance.
+Trabajando solo, la verificación técnica asistida no representa aprobación de otra
+persona. La aprobación docente y el ensayo de Bryan se registran cuando ocurran.
+No publicar storage, sesiones, archivos .env ni contraseñas generadas.

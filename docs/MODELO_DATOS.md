@@ -1,5 +1,8 @@
 # Modelo de datos y decisiones
 
+Alcance: MVP de Semana 3 implementado. Catálogo, solicitudes, préstamos, devolución
+e historial usan las entidades descritas y se verifican mediante la API y SQLite.
+
 | Entidad | Campos y restricciones |
 | --- | --- |
 | users | id PK INTEGER, name TEXT, email TEXT UNIQUE NOCASE, password TEXT hash, role CHECK student/admin |

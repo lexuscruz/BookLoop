@@ -1,20 +1,54 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BookLoop: encuentra, comparte y pide prestados libros en tu comunidad estudiantil.">
-<title>BookLoop · Historias que siguen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tailwind.css"><link rel="stylesheet" href="assets/style.css">
-<script defer src="assets/app.js"></script>
-</head>
-<body class="bg-stone-50 text-stone-800">
-<header class="border-b border-stone-200 bg-white"><div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-4 px-6 py-5">
-<a href="#catalog" class="flex items-center gap-3 text-2xl font-bold tracking-tight" aria-label="BookLoop, inicio"><span class="rounded-xl bg-emerald-900 text-white px-3 py-1">b.</span> BookLoop</a>
-<nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-5 text-sm"><a href="#catalog">Explorar libros</a><a href="#new">Compartir un libro</a><span id="account"></span></nav>
-</div></header>
-<div id="notice" role="status" aria-live="polite" class="hidden mx-auto max-w-7xl px-6 pt-4"></div>
-<main id="app" class="mx-auto max-w-7xl px-6 pb-16" tabindex="-1"><p class="py-12">Cargando tu biblioteca…</p></main>
-<footer class="border-t border-stone-200 px-6 py-8 text-sm text-stone-500"><div class="mx-auto max-w-7xl flex flex-wrap justify-between gap-4"><span>BookLoop · Una comunidad, muchas historias.</span><span>Préstamos entre estudiantes · Sin cobros</span></div></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BookLoop: encuentra, comparte y pide prestados libros en tu comunidad estudiantil."
+    />
+    <title>BookLoop · Historias que siguen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind para la demo: no necesita npm ni compilación local. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.18"></script>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body class="bg-stone-50 text-stone-800">
+    <header class="border-b border-stone-200 bg-white">
+      <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+        <a
+          href="#catalog"
+          class="flex items-center gap-3 text-2xl font-bold tracking-tight"
+          aria-label="BookLoop, inicio"
+          ><span class="rounded-xl bg-emerald-900 text-white px-3 py-1">b.</span> BookLoop</a
+        >
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-5 text-sm">
+          <a href="#catalog">Explorar libros</a>
+          <a href="#dashboard">Mis préstamos</a><a href="#new">Compartir un libro</a
+          ><span id="account"></span>
+        </nav>
+      </div>
+    </header>
+    <div
+      id="notice"
+      role="status"
+      aria-live="polite"
+      class="hidden mx-auto max-w-7xl px-6 pt-4"
+    ></div>
+    <main id="app" class="mx-auto max-w-7xl px-6 pb-16" tabindex="-1">
+      <p class="py-12">Cargando tu biblioteca…</p>
+    </main>
+    <footer class="border-t border-stone-200 px-6 py-8 text-sm text-stone-500">
+      <div class="mx-auto max-w-7xl flex flex-wrap justify-between gap-4">
+        <span>BookLoop · Una comunidad, muchas historias.</span
+        ><span>Préstamos entre estudiantes · Sin cobros</span>
+      </div>
+    </footer>
+  </body>
+</html>
