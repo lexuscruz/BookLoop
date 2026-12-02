@@ -19,8 +19,8 @@ disponibilidad e historial. VERSION indica 1.0.0. No hay secretos ni bases versi
 ## Secuencia de integración
 
 1. PR #2, #3 y #4 a develop: integrados.
-2. PR #5 (feature/returns-history) a develop: consultar su resultado en GitHub.
-3. PR release/1.0.0 a master: revisar diff, evidencias y checks del candidato.
+2. PR #5 (feature/returns-history) a develop: integrado.
+3. [PR #6 release/1.0.0 a master](https://github.com/lexuscruz/BookLoop/pull/6): consultar integración y checks.
 4. Tras aceptar y fusionar, crear v1.0.0 sobre el commit estable de master.
 5. Sincronizar master de vuelta a develop mediante PR y conservar el historial.
 

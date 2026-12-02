@@ -3,6 +3,7 @@
 Ejecutar desde la raíz: `python tests/integration.py --php php`.
 Resultado local: **65 aprobadas, 0 fallos** con PHP 8.4.28 y SQLite temporal.
 Salida completa: [semana3-pruebas-http.txt](evidencias/semana3-pruebas-http.txt).
+Matriz con resultado esperado, obtenido y evidencia: [MATRIZ_PRUEBAS_FINAL.md](MATRIZ_PRUEBAS_FINAL.md).
 
 | Grupo | Casos | Cantidad |
 | --- | --- | --- |
