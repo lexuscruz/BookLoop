@@ -8,7 +8,7 @@ Los libros de los estudiantes suelen quedar subutilizados. BookLoop permite enco
 
 ## Ejecutar en Windows / PowerShell
 
-Requisitos: PHP 8.2 o superior con PDO y pdo_sqlite. No requiere Composer ni framework. JavaScript moderno en navegador. Node es opcional para recompilar CSS; el CSS compilado ya está incluido.
+Requisitos: PHP 8.2 o superior con PDO y pdo_sqlite. No requiere Composer ni framework. JavaScript moderno en navegador. Tailwind se carga por CDN para la demostración: no necesitas instalar Node, npm ni Tailwind. Se requiere internet para cargar Tailwind y Google Fonts.
 
 Desde esta carpeta:
 
@@ -59,14 +59,14 @@ El esquema incluye desde ahora las entidades de solicitudes y préstamos para pe
 
 ## Tecnología y organización
 
-HTML5, Tailwind CSS compilado, Google Fonts, JavaScript sin framework, PHP puro y SQLite/PDO. No hay API externa obligatoria: se omite Open Library; este corte calcula la disponibilidad desde SQLite. Los indicadores de préstamos y vencimientos corresponden a etapas posteriores. Las funciones habilitadas funcionan sin servicios externos; sin conexión a Google Fonts se usan fuentes de sistema. No se requiere ninguna clave de servicio.
+HTML5, Tailwind CSS por CDN, Google Fonts, JavaScript sin framework, PHP puro y SQLite/PDO. No hay API externa obligatoria: se omite Open Library; este corte calcula la disponibilidad desde SQLite. Los indicadores de préstamos y vencimientos corresponden a etapas posteriores. Los datos y la API funcionan localmente; el diseño Tailwind necesita acceso al CDN. Sin conexión a Google Fonts se usan fuentes de sistema. No se requiere ninguna clave de servicio.
 
 | Carpeta | Contenido |
 | --- | --- |
 | public/ | Única raíz web: interfaz y API |
 | app/ | Conexión, validaciones y reglas de negocio |
 | database/ | Esquema y semilla reproducible |
-| scripts/ | Inicialización y arranque opcional con Node |
+| scripts/ | Inicialización de SQLite |
 | tests/ | Pruebas HTTP con SQLite temporal |
 | docs/ | Historias, modelo, planificación, entregas y evidencias |
 
@@ -80,12 +80,9 @@ python tests/integration.py --php php
 
 Requiere Python 3.10+ solo para las pruebas; no para usar el sistema. La suite inicia su propio servidor y elimina su base temporal al finalizar. Resultado de este corte: **8 pruebas aprobadas, 0 fallos**, reejecutadas el 18/11/2026. Salida: [pruebas-http.txt](docs/evidencias/pruebas-http.txt); contexto y alcance: [verificación de Semana 1](docs/evidencias/semana1-verificacion.md). La revisión de interfaz añadió 8 comprobaciones automatizadas aprobadas, 0 fallos, y capturas nuevas de escritorio y móvil. Estas pruebas no sustituyen la demostración de Bryan ante el docente ni la revisión del PR.
 
-Para modificar los estilos:
+Para modificar el diseño, edita las clases Tailwind en `public/index.html` y `public/assets/app.js`; usa `public/assets/style.css` solo para los ajustes propios del proyecto. El CDN está fijado a la versión 4.1.18. Se usa para desarrollo y demostración, tal como permite la guía; un despliegue público estable requiere CSS compilado.
 
-```powershell
-npm ci
-npm run css
-```
+El código fuente se mantiene con sangría y bloques legibles. Consulta [las convenciones](docs/FORMATO_CODIGO.md).
 
 ## Entregas y documentación
 
@@ -99,3 +96,4 @@ npm run css
 - [Revisión 1](docs/entregas/01_19_noviembre.md), [revisión 2](docs/entregas/02_26_noviembre.md), [revisión 3](docs/entregas/03_03_diciembre.md)
 
 Repositorio privado: [lexuscruz/BookLoop](https://github.com/lexuscruz/BookLoop). Rama principal `master`; integración `develop`. El cierre de Semana 1 está documentado en el [PR #1](https://github.com/lexuscruz/BookLoop/pull/1), desde `feature/entrega-1-evidencias` hacia `develop`; allí se consultan la revisión técnica y el estado de integración. No modifica LibraryFlow. Las revisiones docentes del 19/11, 26/11 y 03/12 no se presentan como realizadas; `v1.0.0` corresponde al cierre final, todavía pendiente.
+
