@@ -32,7 +32,17 @@ try {
                 '%';
             $result = [
                 'books' => query(
-                    "SELECT b.*, (SELECT count(*) FROM copies c WHERE c.book_id=b.id AND c.status='available') AS available,(SELECT count(*) FROM copies c WHERE c.book_id=b.id AND c.status<>'archived') AS total FROM books b WHERE b.archived=0 AND (b.title LIKE ? ESCAPE '\' OR b.author LIKE ? ESCAPE '\') ORDER BY b.title",
+                    <<<'SQL'
+                    SELECT b.*,
+                        (SELECT count(*) FROM copies c
+                         WHERE c.book_id=b.id AND c.status='available') AS available,
+                        (SELECT count(*) FROM copies c
+                         WHERE c.book_id=b.id AND c.status<>'archived') AS total
+                    FROM books b
+                    WHERE b.archived=0
+                        AND (b.title LIKE ? ESCAPE '\' OR b.author LIKE ? ESCAPE '\')
+                    ORDER BY b.title
+                    SQL,
                     [$search, $search],
                 )->fetchAll(),
             ];
@@ -45,7 +55,13 @@ try {
             $result = [
                 'book' => $b,
                 'copies' => query(
-                    "SELECT c.*,u.name AS owner FROM copies c JOIN users u ON u.id=c.owner_id WHERE c.book_id=? AND c.status<>'archived'",
+                    <<<'SQL'
+                    SELECT c.*, u.name AS owner
+                    FROM copies c
+                    JOIN users u ON u.id=c.owner_id
+                    WHERE c.book_id=? AND c.status<>'archived'
+                    ORDER BY c.id
+                    SQL,
                     [$id],
                 )->fetchAll(),
             ];
@@ -55,12 +71,30 @@ try {
             $args = $admin ? [] : [$u['id'], $u['id']];
             $where = $admin ? '1=1' : '(c.owner_id=? OR r.borrower_id=?)';
             $requests = query(
-                "SELECT r.*,b.title,c.owner_id,u.name AS borrower FROM requests r JOIN copies c ON c.id=r.copy_id JOIN books b ON b.id=c.book_id JOIN users u ON u.id=r.borrower_id WHERE $where ORDER BY r.id DESC",
+                <<<SQL
+                SELECT r.*, b.title, c.owner_id, u.name AS borrower
+                FROM requests r
+                JOIN copies c ON c.id=r.copy_id
+                JOIN books b ON b.id=c.book_id
+                JOIN users u ON u.id=r.borrower_id
+                WHERE $where
+                ORDER BY r.id DESC
+                SQL,
                 $args,
             )->fetchAll();
             $where = $admin ? '1=1' : '(c.owner_id=? OR l.borrower_id=?)';
             $loans = query(
-                "SELECT l.*,b.title,c.owner_id,u.name AS borrower,o.name AS owner FROM loans l JOIN copies c ON c.id=l.copy_id JOIN books b ON b.id=c.book_id JOIN users u ON u.id=l.borrower_id JOIN users o ON o.id=c.owner_id WHERE $where ORDER BY l.id DESC",
+                <<<SQL
+                SELECT l.*, b.title, c.owner_id,
+                    u.name AS borrower, o.name AS owner
+                FROM loans l
+                JOIN copies c ON c.id=l.copy_id
+                JOIN books b ON b.id=c.book_id
+                JOIN users u ON u.id=l.borrower_id
+                JOIN users o ON o.id=c.owner_id
+                WHERE $where
+                ORDER BY l.id DESC
+                SQL,
                 $args,
             )->fetchAll();
             $result = ['requests' => $requests, 'loans' => $loans];
