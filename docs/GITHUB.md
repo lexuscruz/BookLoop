@@ -1,51 +1,42 @@
-# GitHub: estado y flujo de trabajo
+# GitHub y cierre de versión
 
 Repositorio privado: https://github.com/lexuscruz/BookLoop.
 Responsable único: Bryan Alessandro Peralta Gutierrez.
 
-`master` es la rama principal y `develop` la rama de integración. Ambas se publicaron con el código inicial `f677003a9fe6eb3198b1a40e3e842edd8650e460`. El cierre de Semana 1 parte de esa base en `feature/entrega-1-evidencias`. El [PR #1](https://github.com/lexuscruz/BookLoop/pull/1) contiene actualización documental y evidencia de verificación; la funcionalidad inicial ya existía en el commit base.
+| PR | Cambio | Estado |
+| --- | --- | --- |
+| [#1](https://github.com/lexuscruz/BookLoop/pull/1) | Evidencias de Semana 1 | Integrado en develop |
+| [#2](https://github.com/lexuscruz/BookLoop/pull/2) | Formato y Tailwind por CDN | Integrado en develop |
+| [#3](https://github.com/lexuscruz/BookLoop/pull/3) | CRUD y permisos | Integrado en develop |
+| [#4](https://github.com/lexuscruz/BookLoop/pull/4) | Solicitudes y préstamos activos | Integrado en develop |
 
-## Actualizar el proyecto local después del PR
+Los PR #3 y #4 se cambiaron de su base temporal a develop antes de fusionarlos.
+Se conservaron sus commits mediante merge. No hubo push forzado ni borrado de ramas.
+La verificación HTTP de Semana 2 volvió a pasar 46 casos antes de integrarlos.
 
-Ejecutar desde PowerShell con el trabajo local guardado y sin cambios sin confirmar:
+## Devoluciones y preparación final
+
+feature/returns-history parte del develop que contiene los PR anteriores.
+Contiene commits separados para devolución, pruebas, controles CI y documentación.
+Su PR vuelve a develop. La prueba final tiene 65 casos, incluidos 20 de devolución,
+historial y permisos; la comprobación visual de este entorno no se pudo ejecutar.
+
+El siguiente PR sale de release/1.0.0 hacia master. Antes de fusionarlo, revisar
+código/evidencia y ejecutar el guion de demo. No hacer commits directos a master.
+Tras aceptar y fusionar el release, actualizar master y crear la etiqueta:
 
 ```powershell
-Set-Location "C:\Users\mazva\OneDrive\Documentos\BookLoop"
 git fetch origin
-git switch develop
-git pull --ff-only origin develop
+git switch master
+git pull --ff-only origin master
+git tag -a v1.0.0 -m "BookLoop 1.0.0"
+git push origin v1.0.0
 ```
 
-El proyecto ya está inicializado y conectado; no repetir `git init`, crear otro remoto ni reemplazar `.git`.
+Ejecutar esos comandos de etiqueta solo si v1.0.0 no existe y el release ya se integró.
+Después abrir un PR master → develop para sincronizar el cierre. Si no hay diferencias
+de contenido, registrar la comparación; no inventar un cambio funcional.
 
-## Revisar e integrar un PR
-
-1. Comprobar que la base sea `develop` y la rama origen la feature correspondiente.
-2. Revisar archivos cambiados, evidencia, resultados y alcance; resolver observaciones reales.
-3. Registrar la revisión técnica y fusionar con un commit de merge para conservar el contexto.
-4. Actualizar el checkout local desde `develop` antes de crear otra feature.
-
-La guía mantiene el PR aun trabajando solo. La revisión por un integrante distinto aplica cuando el equipo tiene varias personas. La autorrevisión asistida no se presenta como aprobación externa.
-
-## Próximas revisiones
-
-Para el 26/11 se prepararon tres PR dependientes con commits separados:
-
-| Orden | Rama | Base inicial | Contenido |
-| --- | --- | --- | --- |
-| 1 | feature/readable-code-cdn | develop | Formato y Tailwind por CDN |
-| 2 | feature/catalog-crud | feature/readable-code-cdn | CRUD con permisos |
-| 3 | feature/loan-requests | feature/catalog-crud | Solicitudes y préstamos activos |
-
-Se encadenan para que cada diff muestre solo su alcance. Revisar e integrar primero
-el PR 1 en develop; después cambiar la base del PR 2 a develop y verificarlo antes
-de integrarlo. Repetir con el PR 3. Usar merge commit para conservar las dependencias;
-si se usa squash, habrá que actualizar las ramas dependientes y revisar el diff.
-La publicación no representa aprobación ni merge. Conservar ramas mientras haya PR
-que dependan de ellas. Para cumplir la revisión 2, CRUD y préstamos deben terminar
-integrados a develop. No se modifica master con estos PR.
-
-Para el 03/12, incorporar devoluciones e historial en `feature/returns-history`, verificar negativos y permisos y cerrar su PR. Después crear `release/1.0.0` desde `develop`, estabilizar, abrir PR hacia `master`, etiquetar allí `v1.0.0` tras la aceptación y reintegrar los ajustes a `develop` mediante PR. No publicar la etiqueta final ahora ni hacer commits directos a `master`.
-
-Revisar siempre la selección de archivos: se versionan código, esquema/semilla y evidencias sin secretos. Las bases SQLite, sesiones, credenciales y datos privados permanecen locales.
-
+Trabajando solo, la verificación técnica asistida no representa aprobación de otra
+persona. La aprobación docente y el ensayo de Bryan se registran cuando ocurran.
+No publicar storage, sesiones, archivos .env ni contraseñas generadas.

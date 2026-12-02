@@ -1,0 +1,67 @@
+PASS T01 Search by title uses persisted catalog
+PASS T02 Empty search results
+PASS T03 Invalid credentials rejected
+PASS T04 Missing CSRF rejected
+PASS T05 Anonymous mutation rejected
+PASS T06 Duplicate registration rejected
+PASS C01 Create book persists
+PASS C02 Duplicate book rejected
+PASS C03 Other student cannot edit book
+PASS C04 Edit book
+PASS C05 Edit survives a fresh HTTP client
+PASS C06 Other student cannot edit copy
+PASS C07 Invalid physical condition rejected
+PASS C08 Edit physical condition
+PASS C09 Edited condition persists
+PASS C10 Other student cannot archive copy
+PASS C11 Owner archives copy
+PASS C12 Archived copy hidden from detail
+PASS C13 Student cannot archive catalog book
+PASS C14 Administrator archives book
+PASS C15 Archived book absent from catalog
+PASS C16 Cannot add copy to archived book
+PASS C17 Missing book rejected
+PASS T07 Cannot request own copy
+PASS T08 Request persists across reads
+PASS T09 Duplicate pending request rejected
+PASS T10 Borrower cannot approve
+PASS T11 Invalid delivery date rejected
+PASS T12 Approval creates active loan
+PASS T13 Loaned copy unavailable
+PASS T14 Cannot request loaned copy
+PASS T15 Cannot archive active copy
+PASS T16 Cannot archive book with active loan
+PASS L01 Borrower cannot reject
+PASS L02 Owner rejects request
+PASS L03 Rejected request creates no loan
+PASS L04 Registration cannot grant administrator role
+PASS L05 Unrelated student cannot read others' activity
+PASS L06 Future delivery rejected
+PASS L07 Due date before delivery rejected
+PASS L08 Competing approvals create exactly one loan
+PASS L09 SQLite has one active loan for the copy
+PASS L10 Competing pending request rejected automatically
+PASS L11 Reinitialization preserves the loan
+PASS L12 Availability persists after server restart
+PASS R01 Missing loan rejected
+PASS R02 Borrower cannot confirm return
+PASS R03 Unrelated student cannot confirm return
+PASS R04 Invalid return date rejected
+PASS R05 Future return rejected
+PASS R06 Return before delivery rejected
+PASS R07 Failed returns preserve loaned status
+PASS R08 Owner confirms return
+PASS R09 Return restores availability
+PASS R10 History preserves return date
+PASS R11 Double return rejected
+PASS R12 Returned copy can be lent again
+PASS R13 Administrator can confirm return
+PASS R14 Multiple loans remain in history
+PASS R15 Returned loans have no active index entry
+PASS R16 Returned copy may be archived
+PASS R17 Archive preserves loan history
+PASS R18 Logout succeeds
+PASS R19 Logout removes authenticated identity
+PASS R20 Dashboard protected after logout
+
+65 passed; 0 failed. Stage 3. Real HTTP and isolated SQLite.

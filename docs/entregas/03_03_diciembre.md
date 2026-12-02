@@ -1,46 +1,41 @@
-# Entrega 3 — BookLoop
+# Entrega final — BookLoop
 
-Proyecto: 02 — BookLoop.
-Responsable confirmado: Bryan Alessandro Peralta Gutierrez.
-Equipo adicional: pendiente de confirmar.
-Fecha de revisión: 3 de diciembre de 2026.
-Fecha de preparación del paquete: 17/11/2026.
-Repositorio GitHub: PENDIENTE.
-Rama de integración: master tras release; desarrollo en develop.
-URL de demo: ejecución local http://127.0.0.1:8000; sin hosting público.
+Proyecto 02 · Aplicaciones de Internet 2026.
+Responsable único: Bryan Alessandro Peralta Gutierrez.
+Fecha de la guía: 03/12/2026. Preparación anticipada: 01/12/2026.
+Repositorio privado: https://github.com/lexuscruz/BookLoop.
+Demo: http://127.0.0.1:8000 con PHP/PDO_SQLite.
 
-## 1. Objetivo
+## Producto implementado
 
-Devolución, historial, exclusividad, seguridad y release.
+Catálogo y búsqueda local, CRUD de fichas y ejemplares, registro/acceso, permisos,
+solicitudes, aprobación/rechazo, entrega, préstamo activo, devolución que restaura
+disponibilidad e historial. Los datos persisten y las bajas son lógicas.
+La aprobación rechaza pendientes competidoras y un índice parcial impide dos
+préstamos activos del mismo ejemplar. La devolución guarda fecha y disponibilidad
+en una sola transacción. No se requieren cambios destructivos del esquema existente.
 
-## 2. Funcionalidades y responsables
+## Instalación y defensa
 
-Consultar PLAN_SEMANAL.md e HISTORIAS_USUARIO.md. Implementación preparada; responsable de defensa Bryan. Incorporar enlaces reales de rama/PR/commit después de publicar. Estado GitHub: pendiente.
+Seguir README.md y docs/GUIA_ENTREGA.md. El inicializador conserva datos y solo muestra
+claves de demostración al crear una base nueva. No necesita npm ni servicios externos
+de datos; el diseño Tailwind por CDN sí necesita internet. Open Library es opcional
+y se omite con catálogo, disponibilidad y vencimientos calculados localmente.
 
-## 3. Ejecución
+## Evidencias
 
-PHP 8.2+ con pdo_sqlite; clonar el repo nuevo cuando exista; ejecutar `php scripts/init.php`, guardar claves locales y `php -S 127.0.0.1:8000 -t public`. No se requieren secretos de servicios externos. Ver README para Windows.
+- 65 pruebas HTTP con SQLite temporal aprobadas, 0 fallos.
+- Cuatro archivos PHP sin errores de sintaxis y JavaScript válido.
+- Salida y alcance: docs/evidencias/semana3-verificacion.md y semana3-pruebas-http.txt.
+- Esquema, semilla y relaciones: database/ y docs/MODELO_DATOS.md.
+- Historias y estado: docs/HISTORIAS_USUARIO.md y docs/PLAN_SEMANAL.md.
+- Guion de 9 minutos: docs/DEMO.md.
+- PR #2, #3 y #4 integrados a develop con sus commits separados.
 
-## 4. Modelo
+## Pendientes para afirmar aceptación total
 
-Ver MODELO_DATOS.md y database/schema.sql. Entidades: usuarios, libros, ejemplares, solicitudes y préstamos; tabla auxiliar de intentos de acceso. Los cortes comparten esquema para actualizar sin perder datos.
-
-## 5. Pruebas
-
-Ver PRUEBAS.md. Suite de 34 casos ejecutada sobre la versión completa el 17/11/2026. Las pruebas de funciones no incluidas aún en el corte semanal no aplican a ese corte. Completar resultados manuales y adjuntar evidencia capturada durante esta revisión, con al menos ocho casos y tres negativos.
-
-## 6. GitHub
-
-Commit: PENDIENTE. PR: PENDIENTE. Revisión externa: PENDIENTE. Merge: PENDIENTE. Release y tag v1.0.0: PENDIENTES. No inventar enlaces ni marcar estas tareas como completas antes de realizarlas.
-
-## 7. Problemas y pendientes
-
-Publicar en repositorio nuevo, confirmar equipo, probar en computadora de entrega y completar revisión manual. Ver límites en PRUEBAS.md. Open Library no se integra por ser opcional; el cálculo propio de disponibilidad y préstamos vencidos cubre enriquecimiento funcional.
-
-## 8. Participación
-
-Registrar por integrante: tarea realizada, commit, PR y evidencia. No atribuir automáticamente el trabajo de compañeros de LibraryFlow a este proyecto.
-
-## 9. Demostración
-
-Usar DEMO.md: recorrido de 9 minutos.
+Ejecutar el ensayo visual/manual de ocho casos (tres negativos), comprobar acceso del
+profesor al repositorio privado, presentar la demo y aceptar el release por PR.
+La etiqueta v1.0.0 y sincronización master/develop se ejecutan después de la aceptación.
+No se atribuye aprobación docente ni prueba manual a una ejecución automatizada.
+La revisión del navegador del entorno estuvo bloqueada; sus límites están documentados.

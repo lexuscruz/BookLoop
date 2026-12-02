@@ -1,19 +1,17 @@
-# Semana 2 — CRUD y préstamos activos
+# BookLoop — Semana 3
 
-Implementado y verificado por HTTP el 24/11/2026. `STAGE=2`.
-Responsable: Bryan Alessandro Peralta Gutierrez.
+El MVP está implementado: catálogo, CRUD, permisos, solicitud, aprobación/rechazo,
+entrega, devolución que restaura disponibilidad e historial. `STAGE=3` selecciona
+el alcance de las pruebas; no habilita funciones en tiempo de ejecución.
 
-Disponible: catálogo, búsqueda, acceso, CRUD con permisos, solicitudes,
-aprobación/rechazo, entrega y préstamo activo. Mis préstamos muestra solicitudes,
-fechas, préstamos activos y vencimientos. Cada aprobación se ejecuta en una
-transacción y SQLite impide dos préstamos activos de un mismo ejemplar.
+Responsable: Bryan Alessandro Peralta Gutierrez. Preparación: 01/12/2026.
+Repositorio: https://github.com/lexuscruz/BookLoop.
 
-Pendiente para Semana 3: registrar devoluciones, restablecer disponibilidad,
-verificar historial de devoluciones y preparar release/1.0.0 y v1.0.0.
+Verificación local: 65 pruebas HTTP aprobadas, cuatro archivos PHP sin errores de
+sintaxis y JavaScript válido. Ver docs/evidencias/semana3-verificacion.md.
+Los PR #2–#4 de Semana 2 se integraron en develop. Las capturas de Semana 1 y los
+resultados de Semana 2 permanecen como evidencia histórica, no como pruebas visuales actuales.
 
-Verificación: 46 pruebas HTTP aprobadas, 0 fallos; cuatro archivos PHP y JavaScript
-pasan sintaxis. La revisión visual de esta versión sigue pendiente por bloqueo del
-navegador de pruebas. Las capturas de Semana 1 son históricas.
-
-Los tres cambios se proponen en PR encadenados: limpieza, CRUD y préstamos.
-La publicación de una rama no equivale a integración en develop ni a aprobación docente.
+Falta comprobar la interfaz en la computadora de la entrega, presentar la demo y
+aceptar el PR de release para cerrar master/v1.0.0. La revisión técnica automatizada
+no equivale a aprobación externa o docente.

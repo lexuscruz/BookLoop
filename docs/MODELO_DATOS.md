@@ -1,6 +1,7 @@
 # Modelo de datos y decisiones
 
-Alcance: modelo preliminar del MVP completo. En Semana 1 están habilitados catálogo, acceso y altas. Las relaciones y reglas de solicitudes/préstamos/devoluciones se incluyen como diseño para las próximas etapas; no se afirma que esos flujos estén implementados en `STAGE=1`.
+Alcance: MVP de Semana 3 implementado. Catálogo, solicitudes, préstamos, devolución
+e historial usan las entidades descritas y se verifican mediante la API y SQLite.
 
 | Entidad | Campos y restricciones |
 | --- | --- |
