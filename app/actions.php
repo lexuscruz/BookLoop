@@ -225,5 +225,32 @@ function action(string $action, array $d): array
             return ['ok' => true];
         });
     }
-    fail('Operación no incluida en este corte semanal.', 404);
+    if ($action === 'return') {
+        return transaction(function () use ($u, $id, $d) {
+            $loan = query('SELECT * FROM loans WHERE id=?', [$id])->fetch();
+            if (!$loan) {
+                fail('Préstamo no encontrado.', 404);
+            }
+
+            $copy = find_copy((int) $loan['copy_id']);
+            owns($u, (int) $copy['owner_id']);
+            if ($loan['returned_at'] !== null) {
+                fail('Este préstamo ya tiene una devolución registrada.', 409);
+            }
+
+            $returnedAt = valid_date(field($d, 'returned_at'));
+            if ($returnedAt < $loan['delivered_at'] || $returnedAt > date('Y-m-d')) {
+                fail('La devolución debe estar entre la fecha de entrega y el día de hoy.');
+            }
+            if ($copy['status'] !== 'loaned' || $copy['book_archived']) {
+                fail('El estado del ejemplar no permite registrar esta devolución.', 409);
+            }
+
+            // Historial y disponibilidad se confirman juntos, o se revierten juntos.
+            query('UPDATE loans SET returned_at=? WHERE id=?', [$returnedAt, $id]);
+            query("UPDATE copies SET status='available' WHERE id=?", [$copy['id']]);
+            return ['ok' => true];
+        });
+    }
+    fail('Operación desconocida.', 404);
 }
