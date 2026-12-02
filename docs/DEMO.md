@@ -1,5 +1,3 @@
-> Semana 1: ejecutar únicamente catálogo, búsqueda, detalle, alta y acceso, según `entregas/01_19_noviembre.md`. El recorrido completo descrito a continuación corresponde al objetivo final y se habilita gradualmente.
-
 # Guion de demostración final — 9 minutos
 
 Preparar PHP, ejecutar init una vez y guardar claves fuera del repositorio. Usar dos perfiles o ventanas de incógnito: prestador y lector. No mostrar claves en la grabación. Datos sintéticos.
@@ -16,4 +14,4 @@ Preparar PHP, ejecutar init una vez y guardar claves fuera del repositorio. Usar
 | 7:00–8:00 | Administrador edita/retira ficha de prueba; explicar permisos, CSRF y base fuera de public |
 | 8:00–9:00 | Ejecutar suite, mostrar PR reales, ramas, etiqueta final y explicación de una función por integrante |
 
-Cada participante debe explicar trabajo y commit propios. Bryan puede explicar la adaptación de autenticación, validaciones y flujo de préstamos; confirmar la distribución real del equipo antes de entregar. No sustituir participación real con nombres inventados.
+Responsable único: Bryan Alessandro Peralta Gutierrez. Explicar la función de devolución, su transacción y el índice de préstamos activos. Consultar GUIA_ENTREGA.md para el arranque y preguntas. Mostrar solo el estado real de GitHub: si el release o la etiqueta están pendientes, decirlo.

@@ -1,61 +1,44 @@
-# Pruebas de Semana 2
+# Verificación de Semana 3
 
-Ejecución del 24/11/2026: **46 aprobadas, 0 fallos**, con PHP 8.4.27 y SQLite temporal.
-Ejecutar `python tests/integration.py --php php` desde la raíz.
-Ver [resultados y matriz manual](evidencias/semana2-prestamos.md).
-Las pruebas cubren el alcance de esta rama; las devoluciones siguen pendientes.
-La verificación visual de Semana 2 no se pudo ejecutar por bloqueo de Chromium.
+Ejecutar desde la raíz: `python tests/integration.py --php php`.
+Resultado local: **65 aprobadas, 0 fallos** con PHP 8.4.28 y SQLite temporal.
+Salida completa: [semana3-pruebas-http.txt](evidencias/semana3-pruebas-http.txt).
 
-El siguiente registro conserva los resultados históricos de Semana 1; sus capturas
-no prueban los cambios actuales.
-
----
-
-# Pruebas del corte publicado — Semana 1
-
-Versión: `STAGE=1`; código funcional base `f677003`. Última ejecución HTTP: 18/11/2026, con PHP 8.4.24, Python 3.12 y SQLite/PDO en Work. **8 casos aprobados, 0 fallos.** La salida coincide con `evidencias/pruebas-http.txt`.
-
-```powershell
-python tests/integration.py --php php
-```
-
-La suite inicia un servidor y una base SQLite temporales; los elimina al finalizar. Las claves sintéticas generadas durante la inicialización permanecen en memoria y no se incluyen en evidencias.
-
-| ID | Comprobación ejecutada | Resultado |
+| Grupo | Casos | Cantidad |
 | --- | --- | --- |
-| T01 | Buscar por título sobre el catálogo persistido | PASS |
-| T02 | Búsqueda sin coincidencias | PASS |
-| T03 | Rechazo de credenciales incorrectas | PASS |
-| T04 | Rechazo de POST sin CSRF | PASS |
-| T05 | Rechazo de escritura anónima | PASS |
-| T06 | Rechazo de registro con correo duplicado | PASS |
-| S1-01 | Alta de una ficha de libro | PASS |
-| S1-02 | API de préstamos aún no habilitada devuelve 404 | PASS |
+| Búsqueda, acceso, CSRF y registro | T01–T06 | 6 |
+| CRUD, persistencia y propiedad | C01–C17 | 17 |
+| Solicitudes, aprobación, fechas y bloqueos | T07–T16 | 10 |
+| Rechazo, privacidad, fechas, competidores y reinicio | L01–L12 | 12 |
+| Devoluciones, historial, nuevo préstamo y salida | R01–R20 | 20 |
 
-S1-02 verifica el límite de esta etapa; no demuestra un préstamo funcional. No se atribuyen a Semana 1 las 34 comprobaciones de una versión completa preparada anteriormente. Los flujos de edición/bajas, solicitud, aprobación, préstamo y devolución deben verificarse cuando se incorporen.
+Los negativos incluyen permisos insuficientes, duplicados, fechas inválidas,
+fechas futuras/anteriores a la entrega y devolución repetida. La suite utiliza
+la API real, sesiones/cookies y SQLite; no simula las escrituras de negocio.
+Se reinicia PHP con la misma base para verificar persistencia. Los dos clientes
+de aprobación compiten sobre un servidor de un trabajador, no bajo carga multiproceso.
 
-## Evidencia funcional y visual
+PHP lint (cuatro archivos), `node --check public/assets/app.js` y
+`git diff --check` también pasan. El workflow .github/workflows/verify.yml reproduce
+los controles en GitHub; consultar el resultado de su ejecución, no asumirlo.
 
-Se ejecutaron además **8 comprobaciones de interfaz, 0 fallos**, en Chromium, con catálogo, búsqueda, detalle, alta, acceso, errores y salida. Se verificaron catálogo, detalle y formulario a 390 px de ancho y las vistas de escritorio a 1440 px. Consultar [el registro de verificación](evidencias/semana1-verificacion.md) y [la salida de interfaz](evidencias/semana1-pruebas-interfaz.txt). Las capturas existentes `catalogo.jpg` y `detalle.jpg` corresponden a la preparación del 17/11. Cualquier nueva captura debe identificarse con su fecha y pantalla, sin credenciales ni datos personales reales.
+## Comprobación visual/manual pendiente
 
-Las comprobaciones con navegador automatizado se identifican como tales; no se presentan como pruebas manuales realizadas por Bryan ni como aprobación docente. Los ocho casos manuales previos reportados por Bryan no tienen todavía una matriz individual de pasos y resultados publicada.
+El navegador remoto no pudo acceder al servidor local. No se afirma prueba visual,
+responsive o manual de esta versión. Ejecutar estos casos antes de exponer y registrar
+resultado real y captura sin contraseñas:
 
-## Matriz para la demostración de Semana 1
+| Caso | Pasos | Resultado esperado | Estado |
+| --- | --- | --- | --- |
+| M01 | Crear ficha y ejemplar, editar y recargar | Valores conservados | Pendiente |
+| M02 | Lector solicita; prestador aprueba con fechas | Activo; ejemplar prestado | Pendiente |
+| M03 | Repetir solicitud pendiente | Error de duplicado | Pendiente |
+| M04 | Aprobar entrega futura | Error; no crea préstamo | Pendiente |
+| M05 | Prestador registra devolución válida | Historial y disponibilidad recuperada | Pendiente |
+| M06 | Lector intenta confirmar devolución | Sin botón; API devuelve 403 | Pendiente |
+| M07 | Repetir devolución | Error; historial no se duplica | Pendiente |
+| M08 | Volver a solicitar la copia devuelta | Nuevo préstamo posible | Pendiente |
+| M09 | Catálogo, detalle, panel y modal a 390 px | Sin desbordamiento y controles utilizables | Pendiente |
 
-| Caso | Acción | Resultado esperado |
-| --- | --- | --- |
-| M01 | Abrir el catálogo | Libros y disponibilidad desde SQLite |
-| M02 | Buscar `principito` y abrir su ficha | Una coincidencia y detalle con ejemplares |
-| M03 | Buscar `zzzzzzzz` | Mensaje explícito sin resultados |
-| M04 | Abrir alta sin sesión | Solicitud de inicio de sesión |
-| M05 | Registrar una cuenta sintética y recargar | Sesión conservada |
-| M06 | Intentar alta vacía y después alta válida | Campos obligatorios; ficha guardada y visible tras recargar |
-| M07 | Repetir título y autor | Error comprensible y sin duplicado |
-| M08 | Salir e intentar alta otra vez | Operación protegida |
-
-## Pendientes de revisiones posteriores
-
-Para Semana 2, documentar al menos cinco pruebas manuales (dos negativas) sobre el CRUD y el flujo de préstamo incorporados. Para la revisión final, completar ocho casos funcionales (tres negativos), exclusividad de préstamos, devolución e historial, además de la demostración docente y el release.
-
-La revisión responsive con navegador no sustituye una comprobación en un teléfono físico. El servidor PHP integrado se usa solo para la demostración académica.
-
+El conjunto incluye al menos ocho casos y tres negativos para la revisión final.
+Las evidencias semana1-* y semana2-* son registros históricos y se conservan con sus fechas.

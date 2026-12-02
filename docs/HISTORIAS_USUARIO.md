@@ -1,10 +1,10 @@
 # User stories — BookLoop
 
-Historias en inglés adaptadas al dominio BookLoop. En esta rama de Semana 2 están
-implementadas HU-01 a HU-08 y HU-12, con 46 pruebas HTTP aprobadas. HU-09 a HU-11
-corresponden a devolución, historial y cierre posterior. Implementado no equivale a
-aceptado: faltan verificación visual/manual, revisión de PR e integración. Consultar
-`PLAN_SEMANAL.md` y `evidencias/semana2-prestamos.md`.
+Historias en inglés adaptadas al dominio BookLoop. En Semana 3 están implementadas
+HU-01 a HU-12 y se verificaron 65 casos HTTP. HU-09 registra devolución y recupera
+disponibilidad; HU-10 conserva historial; HU-11 impide préstamos activos simultáneos.
+La implementación no representa aprobación docente: la comprobación visual/manual
+y aceptación final se registran por separado. Ver PLAN_SEMANAL.md y PRUEBAS.md.
 
 ## HU-01 — Secure registration and login
 

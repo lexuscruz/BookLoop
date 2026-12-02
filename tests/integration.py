@@ -12,7 +12,7 @@ parser.add_argument("--php", default="php")
 parser.add_argument(
     "--stage",
     type=int,
-    choices=[1, 2],
+    choices=[1, 2, 3],
     default=int((root / "STAGE").read_text()) if (root / "STAGE").exists() else 3,
 )
 args = parser.parse_args()
@@ -430,6 +430,141 @@ with tempfile.TemporaryDirectory() as tmp:
             )
             print(f"\n{len(results)} passed; 0 failed. Stage 2.")
             sys.exit(0)
+        loan = next(
+            l for l in owner.get("view=dashboard")["loans"] if l["copy_id"] == 1
+        )
+        loan_id = loan["id"]
+        record(
+            "R01 Missing loan rejected",
+            lambda: owner.post("return", expected=404, id=999999, returned_at=today),
+        )
+        record(
+            "R02 Borrower cannot confirm return",
+            lambda: reader.post("return", expected=403, id=loan_id, returned_at=today),
+        )
+        record(
+            "R03 Unrelated student cannot confirm return",
+            lambda: other.post("return", expected=403, id=loan_id, returned_at=today),
+        )
+        record(
+            "R04 Invalid return date rejected",
+            lambda: owner.post(
+                "return", expected=422, id=loan_id, returned_at="2026-02-30"
+            ),
+        )
+        record(
+            "R05 Future return rejected",
+            lambda: owner.post(
+                "return", expected=422, id=loan_id, returned_at=tomorrow
+            ),
+        )
+        record(
+            "R06 Return before delivery rejected",
+            lambda: owner.post(
+                "return", expected=422, id=loan_id, returned_at=yesterday
+            ),
+        )
+        record(
+            "R07 Failed returns preserve loaned status",
+            lambda: check(
+                guest.get("view=detail&id=1")["copies"][0]["status"] == "loaned"
+            ),
+        )
+        record(
+            "R08 Owner confirms return",
+            lambda: owner.post("return", id=loan_id, returned_at=today),
+        )
+        record(
+            "R09 Return restores availability",
+            lambda: check(
+                guest.get("view=detail&id=1")["copies"][0]["status"] == "available"
+            ),
+        )
+        record(
+            "R10 History preserves return date",
+            lambda: check(
+                next(
+                    l
+                    for l in reader.get("view=dashboard")["loans"]
+                    if l["id"] == loan_id
+                )["returned_at"]
+                == today
+            ),
+        )
+        record(
+            "R11 Double return rejected",
+            lambda: owner.post("return", expected=409, id=loan_id, returned_at=today),
+        )
+        request_again = reader.post("request", id=1)["id"]
+        record(
+            "R12 Returned copy can be lent again",
+            lambda: owner.post(
+                "approve", id=request_again, delivered_at=today, due_at=today
+            ),
+        )
+        new_loan = next(
+            l
+            for l in owner.get("view=dashboard")["loans"]
+            if l["request_id"] == request_again
+        )
+        record(
+            "R13 Administrator can confirm return",
+            lambda: admin.post("return", id=new_loan["id"], returned_at=today),
+        )
+        record(
+            "R14 Multiple loans remain in history",
+            lambda: check(
+                len(
+                    [
+                        l
+                        for l in reader.get("view=dashboard")["loans"]
+                        if l["copy_id"] == 1
+                    ]
+                )
+                == 2
+            ),
+        )
+        with sqlite3.connect(env["BOOKLOOP_DB"]) as connection:
+            record(
+                "R15 Returned loans have no active index entry",
+                lambda: check(
+                    connection.execute(
+                        "SELECT count(*) FROM loans WHERE copy_id=1 AND returned_at IS NULL"
+                    ).fetchone()[0]
+                    == 0
+                ),
+            )
+        record(
+            "R16 Returned copy may be archived", lambda: owner.post("copy_delete", id=1)
+        )
+        record(
+            "R17 Archive preserves loan history",
+            lambda: check(
+                len(
+                    [
+                        l
+                        for l in reader.get("view=dashboard")["loans"]
+                        if l["copy_id"] == 1
+                    ]
+                )
+                == 2
+            ),
+        )
+        record("R18 Logout succeeds", lambda: reader.post("logout"))
+        record(
+            "R19 Logout removes authenticated identity",
+            lambda: check(reader.get("view=session")["user"] is None),
+        )
+        try:
+            reader.get("view=dashboard")
+            raise AssertionError("Private dashboard was exposed after logout")
+        except urllib.error.HTTPError as error:
+            record(
+                "R20 Dashboard protected after logout", lambda: check(error.code == 401)
+            )
+        print(
+            f"\n{len(results)} passed; 0 failed. Stage 3. Real HTTP and isolated SQLite."
+        )
     finally:
         server.terminate()
         server.wait()

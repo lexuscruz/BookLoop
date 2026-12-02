@@ -390,7 +390,7 @@ function bindActions() {
                   'Fecha de devolución',
                   session.today,
                   'date',
-                  `max="${session.today}"`,
+                  `min="${esc(el.dataset.deliveredAt)}" max="${session.today}"`,
                 );
           modal(
             /* HTML */ `<h2 class="text-3xl mb-6">
@@ -545,9 +545,14 @@ async function dashboard(token) {
       ${
         !l.returned_at && manage(l)
           ? /* HTML */ `
-              <span class="text-sm text-stone-500 mt-4">
-                Devoluciones en revisión 3
-              </span>
+              <button
+                class="${button} mt-4"
+                data-action="return"
+                data-id="${l.id}"
+                data-delivered-at="${esc(l.delivered_at)}"
+              >
+                Registrar devolución
+              </button>
             `
           : ''
       }
